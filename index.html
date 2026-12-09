@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Quản lý Xưởng Sửa Chữa Xe</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2447;--navy2:#123058;--org:#FF6B35;--org2:#FF9E00;--bg:#EEF1F6;--ink:#16222E;--mut:#71808F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+header{background:linear-gradient(135deg,#081A33 0%,var(--navy) 45%,#1B4B8F 100%);color:#fff;padding:18px 16px 20px;position:sticky;top:0;z-index:20;box-shadow:0 8px 28px rgba(8,26,51,.35);border-radius:0 0 24px 24px;overflow:hidden}
+header::after{content:'';position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,110,53,.5),transparent 65%)}
+header h1{font-size:19px;font-weight:800;letter-spacing:-.2px;position:relative;z-index:1}
+header p{font-size:12px;opacity:.8;margin-top:3px;position:relative;z-index:1;line-height:1.5}
+.badge{display:inline-block;background:linear-gradient(90deg,var(--org),var(--org2));color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:3px 10px;margin-left:6px;vertical-align:middle;box-shadow:0 4px 12px rgba(255,110,53,.45)}
+main{max-width:1280px;margin:0 auto;padding:16px 14px 100px}
+.hero{background:linear-gradient(120deg,var(--org) 0%,#FF8A3D 55%,var(--org2) 100%);border-radius:20px;padding:18px;color:#fff;margin-bottom:14px;box-shadow:0 12px 28px rgba(255,110,53,.35);position:relative;overflow:hidden;animation:up .5s ease both}
+.hero::after{content:'\1F527';position:absolute;right:8px;bottom:-18px;font-size:96px;opacity:.18}
+.hero h2{font-size:19px;font-weight:800}.hero p{font-size:13px;opacity:.92;margin-top:4px;max-width:75%;line-height:1.5}
+.flow{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.flow::-webkit-scrollbar{display:none}
+.flow div{flex:0 0 auto;background:#fff;border-radius:14px;padding:9px 11px;font-size:11.5px;font-weight:700;color:var(--navy);box-shadow:0 2px 8px rgba(11,36,71,.08);display:flex;align-items:center;gap:6px}
+.flow i{font-style:normal;background:linear-gradient(135deg,var(--org),var(--org2));color:#fff;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.flow span{color:#C9D4E2;font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}@media(min-width:800px){.cards{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;border-radius:18px;padding:15px;box-shadow:0 4px 16px rgba(11,36,71,.07);position:relative;overflow:hidden;animation:up .5s ease both}
+.stat::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--org),var(--org2))}
+.stat .ic{font-size:20px}.stat b{font-size:27px;display:block;margin-top:2px;letter-spacing:-.5px}.stat span{font-size:12px;color:var(--mut)}
+.card{background:#fff;border-radius:18px;padding:15px;margin-bottom:11px;box-shadow:0 4px 16px rgba(11,36,71,.07);cursor:pointer;animation:up .45s ease both;transition:transform .15s,box-shadow .15s}
+.card:active{transform:scale(.985)}
+@media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,36,71,.13)}}
+.card h3{font-size:15.5px}
+.prog{height:6px;background:#E8EDF3;border-radius:99px;margin:9px 0 7px;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--org),var(--org2));border-radius:99px}
+.muted{color:var(--mut);font-size:12px;line-height:1.55}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.chip{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:4px 10px;background:#EAF0F8;color:var(--navy);white-space:nowrap}
+.chip.hot{background:#FFE0D1;color:#B33C00}.chip.ok{background:#D9F4E1;color:#0E6B2C}.chip.warn{background:#FFEFC0;color:#7A5A00}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;border:1.5px solid #D8E0EA;background:#fff;border-radius:99px;padding:8px 13px;font:700 12px Inter;cursor:pointer;color:var(--navy)}
+.chips button.on{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-color:var(--navy)}
+.btn{background:linear-gradient(135deg,var(--org),#FF8A3D);color:#fff;border:0;border-radius:14px;padding:13px 16px;font:800 14px Inter;cursor:pointer;width:100%;box-shadow:0 6px 16px rgba(255,110,53,.3)}
+.btn.navy{background:linear-gradient(135deg,var(--navy),#1B4B8F);box-shadow:0 6px 16px rgba(11,36,71,.3)}
+.btn.ghost{background:#EEF2F7;color:var(--navy);box-shadow:none}.btn.sm{width:auto;padding:8px 12px;font-size:12px}
+input,select,textarea{width:100%;border:1.5px solid #D8E0EA;border-radius:12px;padding:12px;font:400 14px Inter;margin:5px 0 11px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(255,110,53,.45);border-color:var(--org)}
+label{font-size:12px;font-weight:700;color:#3D4F63}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid #E3E8EE;display:flex;z-index:20;box-shadow:0 -4px 20px rgba(11,36,71,.06)}
+nav button{flex:1;background:none;border:0;padding:11px 2px;font:700 11.5px Inter;color:#8494A5;cursor:pointer}nav button.on{color:var(--org)}
+.modal{position:fixed;inset:0;background:rgba(8,20,38,.6);backdrop-filter:blur(3px);display:none;z-index:50;overflow-y:auto}.modal.open{display:block}
+.sheet{background:#fff;max-width:720px;margin:16px auto;border-radius:22px;padding:20px;animation:up .35s ease both}
+.tl{margin:12px 0 4px}.tl div{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:13.5px}
+.tl .dot{width:26px;height:26px;border-radius:50%;background:#E8EDF3;color:#8494A5;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:0 0 auto}
+.tl div.done .dot{background:linear-gradient(135deg,#1FA84F,#37C978);color:#fff}.tl div.now .dot{background:linear-gradient(135deg,var(--org),var(--org2));color:#fff;box-shadow:0 0 0 5px rgba(255,110,53,.18)}
+.tl div.now b{color:#B33C00}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 5px;border-bottom:1px solid #EDF0F3;text-align:left}td input{margin:0;padding:7px}
+.low{color:#D32F2F;font-weight:800}
+.sec{font-size:15px;font-weight:800;margin:18px 0 9px;color:var(--navy)}
+.hide{display:none}
+.board{display:flex;gap:11px;overflow-x:auto;padding-bottom:10px;align-items:flex-start}
+.bcol{flex:0 0 265px;background:#E7ECF3;border-radius:16px;padding:10px;min-height:120px}
+.bcol h4{font-size:12.5px;color:var(--navy);margin-bottom:9px;display:flex;justify-content:space-between}
+.bcol .card{margin-bottom:9px;padding:12px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 86px;gap:9px;align-items:center;margin-bottom:9px;font-size:13px}
+.bar-track{height:14px;background:#E8EDF3;border-radius:99px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,var(--navy),#1B4B8F);border-radius:99px}
+.donut{width:148px;height:148px;border-radius:50%;margin:6px auto;display:flex;align-items:center;justify-content:center}
+.donut-in{width:96px;height:96px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.legend{font-size:12.5px;line-height:2}
+.fab{position:fixed;right:14px;bottom:78px;width:auto;z-index:30;box-shadow:0 10px 24px rgba(255,110,53,.45);border-radius:99px;padding:14px 20px}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:99px;font-size:13.5px;font-weight:600;display:none;z-index:99;box-shadow:0 10px 24px rgba(8,26,51,.35)}
+
+.infogrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.infogrid div{background:#F4F7FA;border-radius:12px;padding:9px 11px}
+.infogrid span{display:block;font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.infogrid b{font-size:13.5px}
+.stageq{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:700px){.stageq{grid-template-columns:repeat(4,1fr)}}
+.stageq button{background:#fff;border:1.5px solid #E1E8F0;border-radius:14px;padding:11px;text-align:left;cursor:pointer;font:600 12.5px Inter;color:var(--navy)}
+.stageq button b{display:block;font-size:19px;margin-top:2px}
+.stageq button:active{border-color:var(--org)}
+@media(min-width:960px){
+ nav{left:0;top:0;bottom:0;width:216px;flex-direction:column;justify-content:flex-start;padding:110px 12px 16px;gap:4px;border-top:0;border-right:1px solid #E3E8EE;box-shadow:4px 0 20px rgba(11,36,71,.05)}
+ nav button{text-align:left;padding:13px 14px;font-size:13.5px;border-radius:12px}
+ nav button.on{background:#FFF1E8}
+ nav button br{display:none}
+ header{margin-left:216px;border-radius:0 0 24px 0}
+ main{margin-left:216px}
+ .fab{bottom:26px}
+}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style></head><body>
+<header><h1>🔧 Quản lý Xưởng Sửa Chữa Xe <span class="badge" id="modeBadge">DEMO</span></h1>
+<p id="subTitle">Quy trình 8 bước: Báo sự cố → Phát lệnh → Phân công → Đề xuất VT → Duyệt VT → Xuất kho → Hoàn thành → Nghiệm thu</p>
+<div style="margin-top:8px;display:flex;gap:8px;align-items:center"><span style="font-size:12px">Vai trò:</span>
+<select id="roleSel" style="width:auto;margin:0;padding:7px;border-radius:8px" onchange="setRole(this.value)">
+<option value="Ban">Ban – Quản lý xưởng</option><option value="ToTruong">Tổ trưởng</option><option value="ThuKho">Thủ kho</option><option value="LaiXe">Lái xe</option></select></div></header>
+<main>
+<section id="view-home">
+ <div class="hero"><h2>Điều phối sửa chữa tập trung</h2><p>Rõ việc — rõ người phụ trách — rõ vật tư. Mọi phiếu đi đúng 8 bước, Ban nhìn 1 màn hình là nắm toàn bộ xưởng.</p></div>
+ <div class="flow"><div><i>1</i>Báo sự cố</div><span>➜</span><div><i>2</i>Phát lệnh</div><span>➜</span><div><i>3</i>Phân công</div><span>➜</span><div><i>4</i>Đề xuất VT</div><span>➜</span><div><i>5</i>Duyệt VT</div><span>➜</span><div><i>6</i>Xuất kho</div><span>➜</span><div><i>7</i>Hoàn thành</div><span>➜</span><div><i>8</i>Nghiệm thu</div></div>
+ <div class="cards" id="stats"></div>
+ <div class="sec">Hàng chờ theo từng bước — bấm để lọc phiếu</div><div class="stageq" id="stageQueue"></div>
+ <div class="sec">Việc cần xử lý theo vai trò của bạn</div><div id="myTasks"></div>
+ <div class="sec">Phiếu mới nhất</div><div id="latest"></div>
+</section>
+<section id="view-phieu" class="hide">
+ <input id="q" placeholder="🔎 Tìm biển số, nội dung hư hỏng, mã phiếu..." oninput="renderPhieu()">
+ <div style="display:flex;gap:6px;margin-bottom:4px"><button class="btn sm navy" id="tgList" onclick="setPView('list')">☰ Danh sách</button><button class="btn sm ghost" id="tgBoard" onclick="setPView('board')">▦ Bảng Kanban</button></div>
+ <select id="fTo" onchange="renderPhieu()" style="max-width:260px"><option value="ALL">Tất cả tổ sửa chữa</option></select>
+ <div class="chips" id="statusChips"></div><div id="phieuList"></div><div id="boardBox" class="board hide"></div>
+</section>
+<section id="view-kho" class="hide"><div class="sec">Kho phụ tùng</div><div id="khoList"></div>
+ <button class="btn navy" onclick="openNhapKho()">+ Nhập kho / Thêm phụ tùng</button></section>
+<section id="view-xe" class="hide"><div class="sec">Danh sách xe & lịch sử sửa chữa</div><div id="xeList"></div>
+ <button class="btn navy" onclick="openThemXe()">+ Thêm xe</button></section>
+<section id="view-bc" class="hide"><div class="sec">Báo cáo</div><div id="bcBox"></div></section>
+</main>
+<button class="btn fab" onclick="openBao()">+ Báo sự cố</button>
+<nav>
+<button data-v="home" class="on" onclick="go('home')">🏠<br>Tổng quan</button>
+<button data-v="phieu" onclick="go('phieu')">🧾<br>Phiếu sửa</button>
+<button data-v="kho" onclick="go('kho')">📦<br>Kho</button>
+<button data-v="xe" onclick="go('xe')">🚚<br>Xe</button>
+<button data-v="bc" onclick="go('bc')">📊<br>Báo cáo</button></nav>
+<div class="modal" id="modal"><div class="sheet" id="sheetBox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const API_URL=''; // << Dan link /exec cua Apps Script vao day khi deploy. De trong = chay du lieu demo tren may.
+const STAGES=[
+ ['CHO_TIEP_NHAN','1. Chờ tiếp nhận'],['DA_PHAT_LENH','2. Đã phát lệnh'],['DA_PHAN_CONG','3. Đã phân công'],
+ ['CHO_DUYET_VT','4. Chờ duyệt vật tư'],['DA_DUYET_VT','5. Đã duyệt vật tư'],['DA_XUAT_KHO','6. Đã xuất kho'],
+ ['CHO_NGHIEM_THU','7. Chờ nghiệm thu'],['DA_NGHIEM_THU','8. Đã nghiệm thu']];
+const ST=Object.fromEntries(STAGES);
+let role=localStorage.getItem('xg_role')||'Ban';
+document.getElementById('roleSel').value=role;
+function seed(){return {
+ to:[{MaTo:'TO1',TenTo:'Tổ Máy - Gầm',ToTruong:'Anh Hùng'},{MaTo:'TO2',TenTo:'Tổ Điện - Điều hòa',ToTruong:'Anh Tuấn'},{MaTo:'TO3',TenTo:'Tổ Lốp - Bảo dưỡng',ToTruong:'Anh Sơn'}],
+ xe:[{BienSo:'43C-123.45',LoaiXe:'Xe tải 2.5T',HangXe:'Hyundai',NamSX:2021,LaiXeChinh:'Văn Ba'},{BienSo:'43C-234.56',LoaiXe:'Xe tải 5T',HangXe:'Isuzu',NamSX:2020,LaiXeChinh:'Văn Tư'},{BienSo:'43H-345.67',LoaiXe:'Xe khách 29 chỗ',HangXe:'Thaco',NamSX:2022,LaiXeChinh:'Văn Năm'},{BienSo:'43C-456.78',LoaiXe:'Xe tải 3.5T',HangXe:'Hino',NamSX:2019,LaiXeChinh:'Văn Sáu'}],
+ phuTung:[{MaPT:'PT001',TenPT:'Lọc dầu động cơ',DonVi:'Cái',TonKho:24,TonMin:5,DonGia:180000,ViTri:'Kệ A1'},{MaPT:'PT002',TenPT:'Bố thắng trước',DonVi:'Bộ',TonKho:12,TonMin:4,DonGia:650000,ViTri:'Kệ A2'},{MaPT:'PT003',TenPT:'Bình ắc quy 12V 100Ah',DonVi:'Cái',TonKho:3,TonMin:2,DonGia:1850000,ViTri:'Kệ B1'},{MaPT:'PT004',TenPT:'Lốp 750-16',DonVi:'Cái',TonKho:8,TonMin:4,DonGia:2400000,ViTri:'Kho lốp'},{MaPT:'PT005',TenPT:'Dây curoa',DonVi:'Cái',TonKho:15,TonMin:5,DonGia:220000,ViTri:'Kệ A3'},{MaPT:'PT006',TenPT:'Bugi',DonVi:'Cái',TonKho:40,TonMin:10,DonGia:95000,ViTri:'Kệ A4'}],
+ phieu:[
+  {MaPhieu:'PSC001',NgayBao:'09/12/2026 07:40',BienSo:'43C-123.45',LaiXe:'Văn Ba',SDT:'0905000111',NoiDungHuHong:'Thắng kêu, đạp thắng nặng',AnhURL:'',GioDuKienVe:'09/12 09:00',TrangThai:'CHO_TIEP_NHAN',ToSuaChua:'',ThoPhuTrach:'',TinhTrangThucTe:'',TongChiPhiVatTu:0,KetQuaSua:''},
+  {MaPhieu:'PSC002',NgayBao:'09/12/2026 06:15',BienSo:'43H-345.67',LaiXe:'Văn Năm',SDT:'0905000222',NoiDungHuHong:'Điều hòa không mát',AnhURL:'',GioDuKienVe:'09/12 08:30',TrangThai:'DA_PHAT_LENH',ToSuaChua:'TO2',ThoPhuTrach:'',TinhTrangThucTe:'',TongChiPhiVatTu:0,KetQuaSua:''},
+  {MaPhieu:'PSC003',NgayBao:'08/12/2026 15:20',BienSo:'43C-234.56',LaiXe:'Văn Tư',SDT:'0905000333',NoiDungHuHong:'Đề không nổ, nghi ắc quy yếu',AnhURL:'',GioDuKienVe:'08/12 17:00',TrangThai:'CHO_DUYET_VT',ToSuaChua:'TO2',ThoPhuTrach:'Anh Tuấn',TinhTrangThucTe:'Ắc quy 10.8V, phải thay',TongChiPhiVatTu:0,KetQuaSua:''},
+  {MaPhieu:'PSC004',NgayBao:'08/12/2026 09:05',BienSo:'43C-456.78',LaiXe:'Văn Sáu',SDT:'0905000444',NoiDungHuHong:'Bảo dưỡng 10.000km + thay lốp mòn',AnhURL:'',GioDuKienVe:'08/12 11:00',TrangThai:'DA_XUAT_KHO',ToSuaChua:'TO3',ThoPhuTrach:'Anh Sơn',TinhTrangThucTe:'Lốp trước mòn đều',TongChiPhiVatTu:4980000,KetQuaSua:''},
+  {MaPhieu:'PSC005',NgayBao:'07/12/2026 08:00',BienSo:'43C-123.45',LaiXe:'Văn Ba',SDT:'0905000111',NoiDungHuHong:'Thay lọc dầu, dây curoa kêu',AnhURL:'',GioDuKienVe:'07/12 10:00',TrangThai:'DA_NGHIEM_THU',ToSuaChua:'TO1',ThoPhuTrach:'Anh Hùng',TinhTrangThucTe:'Curoa chùng',TongChiPhiVatTu:400000,KetQuaSua:'Đã thay xong, chạy thử êm'}],
+ vatTu:[
+  {MaVT:'PSC003-VT1',MaPhieu:'PSC003',MaPT:'PT003',TenPT:'Bình ắc quy 12V 100Ah',DonVi:'Cái',SoLuongDeXuat:1,LyDo:'Ắc quy yếu 10.8V',SoLuongDuyet:'',SoLuongThucXuat:'',DonGia:1850000,TrangThaiVT:'CHO_DUYET'},
+  {MaVT:'PSC004-VT1',MaPhieu:'PSC004',MaPT:'PT004',TenPT:'Lốp 750-16',DonVi:'Cái',SoLuongDeXuat:2,LyDo:'Lốp mòn',SoLuongDuyet:2,SoLuongThucXuat:2,DonGia:2400000,TrangThaiVT:'DA_XUAT'},
+  {MaVT:'PSC004-VT2',MaPhieu:'PSC004',MaPT:'PT001',TenPT:'Lọc dầu động cơ',DonVi:'Cái',SoLuongDeXuat:1,LyDo:'Bảo dưỡng kỳ',SoLuongDuyet:1,SoLuongThucXuat:1,DonGia:180000,TrangThaiVT:'DA_XUAT'}],
+ lichSu:[], nhapXuat:[]};}
+let DB;
+try{ DB=JSON.parse(localStorage.getItem('xg_db')||'null')||seed(); }catch(e){ DB=seed(); }
+function save(){ localStorage.setItem('xg_db',JSON.stringify(DB)); }
+function fmt(n){ return (Number(n)||0).toLocaleString('vi-VN')+'đ'; }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2200); }
+async function api(action,payload){
+  if(!API_URL){ return {ok:true,local:true}; }
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(Object.assign({action},payload||{}))});
+  return r.json();
+}
+async function load(){
+  if(API_URL){
+    try{ const r=await fetch(API_URL+'?action=getAll'); const j=await r.json();
+      if(j.ok){ DB={to:j.to,xe:j.xe,phuTung:j.phuTung,phieu:j.phieu,vatTu:j.vatTu,lichSu:j.lichSu,nhapXuat:j.nhapXuat};
+        document.getElementById('modeBadge').textContent='DỮ LIỆU THẬT'; }
+    }catch(e){ toast('Chưa nối được Sheet, đang xem demo'); }
+  }
+  renderAll();
+}
+function setRole(r){ role=r; localStorage.setItem('xg_role',r); renderAll(); }
+function go(v){ document.querySelectorAll('main section').forEach(s=>s.classList.add('hide'));
+  document.getElementById('view-'+v).classList.remove('hide');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); renderAll(); }
+function chipClass(s){ return s==='DA_NGHIEM_THU'?'chip ok':(s==='CHO_TIEP_NHAN'||s==='CHO_DUYET_VT')?'chip hot':(s==='CHO_NGHIEM_THU'?'chip warn':'chip'); }
+function phieuCard(p){ const idx=STAGES.findIndex(s=>s[0]===p.TrangThai); const pct=Math.round((idx+1)/8*100);
+  return `<div class="card" onclick="openPhieu('${p.MaPhieu}')">
+  <div class="row"><h3>🚚 ${p.BienSo}</h3><span class="${chipClass(p.TrangThai)}">${ST[p.TrangThai]||p.TrangThai}</span></div>
+  <div style="margin:6px 0;font-weight:600">${p.NoiDungHuHong}</div>
+  <div class="prog"><i style="width:${pct}%"></i></div>
+  <div class="muted">${p.MaPhieu} · Bước ${idx+1}/8 · ${p.NgayBao} · Lái xe: ${p.LaiXe||'-'} ${p.ToSuaChua?'· Tổ: '+p.ToSuaChua:''} ${Number(p.TongChiPhiVatTu)?'· VT: <b>'+fmt(p.TongChiPhiVatTu)+'</b>':''}</div></div>`; }
+function roleTasks(){
+  const map={Ban:['CHO_TIEP_NHAN','CHO_DUYET_VT','CHO_NGHIEM_THU'],ToTruong:['DA_PHAT_LENH','DA_PHAN_CONG','DA_XUAT_KHO'],ThuKho:['DA_DUYET_VT'],LaiXe:[]};
+  return DB.phieu.filter(p=>(map[role]||[]).includes(p.TrangThai));
+}
+function renderAll(){
+  const open=DB.phieu.filter(p=>p.TrangThai!=='DA_NGHIEM_THU');
+  document.getElementById('stats').innerHTML=
+   `<div class="stat"><div class="ic">\u{1F6E0}\u{FE0F}</div><b>${open.length}</b><span>Phiếu đang xử lý</span></div>
+    <div class="stat"><div class="ic">\u{1F4E5}</div><b>${DB.phieu.filter(p=>p.TrangThai==='CHO_TIEP_NHAN').length}</b><span>Chờ tiếp nhận</span></div>
+    <div class="stat"><div class="ic">\u{1F9FE}</div><b>${DB.phieu.filter(p=>p.TrangThai==='CHO_DUYET_VT').length}</b><span>Chờ duyệt vật tư</span></div>
+    <div class="stat"><div class="ic">\u{26A0}\u{FE0F}</div><b>${DB.phuTung.filter(x=>Number(x.TonKho)<=Number(x.TonMin)).length}</b><span>Phụ tùng sắp hết</span></div>`;
+  document.getElementById('stageQueue').innerHTML=STAGES.map(([k,v])=>{
+    const n=DB.phieu.filter(p=>p.TrangThai===k).length;
+    return `<button onclick="fStatus='${k}';go('phieu')">${v}<b>${n}</b></button>`; }).join('');
+  const fTo=document.getElementById('fTo'); const cur=fTo.value;
+  fTo.innerHTML='<option value="ALL">Tất cả tổ sửa chữa</option>'+DB.to.map(t=>`<option value="${t.MaTo}">${t.TenTo}</option>`).join('');
+  fTo.value=[...fTo.options].some(o=>o.value===cur)?cur:'ALL';
+  const t=roleTasks();
+  document.getElementById('myTasks').innerHTML=t.length?t.map(phieuCard).join(''):'<div class="muted">Không có việc đang chờ vai trò này.</div>';
+  document.getElementById('latest').innerHTML=DB.phieu.slice(-5).reverse().map(phieuCard).join('');
+  renderPhieu(); renderKho(); renderXe(); renderBC();
+}
+let fStatus='ALL';
+function renderPhieu(){
+  const c=document.getElementById('statusChips');
+  c.innerHTML=[['ALL','Tất cả']].concat(STAGES).map(([k,v])=>`<button class="${fStatus===k?'on':''}" onclick="fStatus='${k}';renderPhieu()">${v}</button>`).join('');
+  const q=(document.getElementById('q').value||'').toLowerCase();
+  const fT=document.getElementById('fTo').value||'ALL';
+  const list=DB.phieu.filter(p=>(fStatus==='ALL'||p.TrangThai===fStatus)&&(fT==='ALL'||p.ToSuaChua===fT)&&(!q||JSON.stringify(p).toLowerCase().includes(q)));
+  const isB=pView==='board';
+  document.getElementById('tgList').className='btn sm '+(isB?'ghost':'navy');
+  document.getElementById('tgBoard').className='btn sm '+(isB?'navy':'ghost');
+  document.getElementById('phieuList').classList.toggle('hide',isB);
+  document.getElementById('boardBox').classList.toggle('hide',!isB);
+  document.getElementById('phieuList').innerHTML=list.length?list.slice().reverse().map(phieuCard).join(''):'<div class="muted">Chưa có phiếu nào.</div>';
+  if(isB) renderBoard(list);
+}
+function renderKho(){
+  document.getElementById('khoList').innerHTML=DB.phuTung.map(x=>`<div class="card" style="cursor:default">
+   <div class="row"><h3>${x.TenPT}</h3><b class="${Number(x.TonKho)<=Number(x.TonMin)?'low':''}">Tồn: ${x.TonKho} ${x.DonVi}</b></div>
+   <div class="muted">${x.MaPT} · ${x.ViTri||''} · Giá: ${fmt(x.DonGia)} · Tồn tối thiểu: ${x.TonMin} ${Number(x.TonKho)<=Number(x.TonMin)?'· ⚠️ SẮP HẾT':''}</div></div>`).join('');
+}
+function renderXe(){
+  document.getElementById('xeList').innerHTML=DB.xe.map(x=>{ const hs=DB.phieu.filter(p=>p.BienSo===x.BienSo);
+   const cost=hs.reduce((s,p)=>s+(Number(p.TongChiPhiVatTu)||0),0);
+   return `<div class="card" style="cursor:default"><div class="row"><h3>🚚 ${x.BienSo}</h3><span class="chip">${hs.length} lần sửa</span></div>
+   <div class="muted">${x.LoaiXe||''} · ${x.HangXe||''} ${x.NamSX||''} · Lái xe: ${x.LaiXeChinh||'-'} · Tổng VT: ${fmt(cost)}</div>
+   ${hs.map(phieuCard).join('')}</div>`;}).join('');
+}
+function donutHTML(){
+  const cols=['#FF6B35','#0B2447','#FF9E00','#1B4B8F','#1FA84F','#8494A5','#B33C00','#37C978'];
+  const total=DB.phieu.length||1; let acc=0; const parts=[];
+  STAGES.forEach(([k],i)=>{ const n=DB.phieu.filter(p=>p.TrangThai===k).length; if(!n) return;
+    const a0=acc/total*360; acc+=n; const a1=acc/total*360; parts.push(cols[i]+' '+a0+'deg '+a1+'deg'); });
+  const legend=STAGES.map(([k,v],i)=>{ const n=DB.phieu.filter(p=>p.TrangThai===k).length; return n?`<div><span style="color:${cols[i]}">\u{25CF}</span> ${v}: <b>${n}</b></div>`:''; }).join('');
+  return `<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center"><div class="donut" style="background:conic-gradient(${parts.join(',')||'#E8EDF3 0deg 360deg'})"><div class="donut-in"><span style="font-size:24px">${DB.phieu.length}</span><span class="muted">phiếu</span></div></div><div class="legend">${legend}</div></div>`;
+}
+function barHTML(byXe){
+  const mx=Math.max(1,...Object.values(byXe));
+  return Object.entries(byXe).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar-row"><span>\u{1F69A} ${k}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/mx*100)}%"></div></div><b>${fmt(v)}</b></div>`).join('')||'<div class="muted">Chưa có dữ liệu.</div>';
+}
+function renderBC(){
+  const done=DB.phieu.filter(p=>p.TrangThai==='DA_NGHIEM_THU');
+  const total=DB.phieu.reduce((s,p)=>s+(Number(p.TongChiPhiVatTu)||0),0);
+  const byXe={}; DB.phieu.forEach(p=>byXe[p.BienSo]=(byXe[p.BienSo]||0)+(Number(p.TongChiPhiVatTu)||0));
+  const used={}; DB.vatTu.filter(v=>v.TrangThaiVT==='DA_XUAT').forEach(v=>used[v.TenPT]=(used[v.TenPT]||0)+(Number(v.SoLuongThucXuat)||0));
+  document.getElementById('bcBox').innerHTML=`<div class="cards">
+   <div class="stat"><b>${DB.phieu.length}</b><span>Tổng phiếu</span></div>
+   <div class="stat"><b>${done.length}</b><span>Đã nghiệm thu</span></div>
+   <div class="stat"><b>${fmt(total)}</b><span>Tổng chi phí vật tư</span></div>
+   <div class="stat"><b>${DB.nhapXuat.filter(n=>n.Loai==='XUAT').length}</b><span>Lượt xuất kho</span></div></div>
+   <div class="sec">Tỉ lệ phiếu theo trạng thái</div><div class="card" style="cursor:default">${donutHTML()}</div>
+   <div class="sec">Chi phí vật tư theo xe</div>${barHTML(byXe)}
+   <div class="sec">Phụ tùng đã xuất nhiều nhất</div>${Object.entries(used).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="card" style="cursor:default"><div class="row"><span>${k}</span><b>${v}</b></div></div>`).join('')||'<div class="muted">Chưa xuất phụ tùng nào.</div>'}`;
+}
+function openModal(html){ document.getElementById('sheetBox').innerHTML=html+'<button class="btn ghost" style="margin-top:10px" onclick="closeModal()">Đóng</button>'; document.getElementById('modal').classList.add('open'); }
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+function openBao(){
+  openModal(`<h3>📣 Lái xe báo sự cố</h3>
+  <label>Biển số xe *</label><input id="b_bs" list="xeList2" placeholder="43C-..."><datalist id="xeList2">${DB.xe.map(x=>`<option value="${x.BienSo}">`).join('')}</datalist>
+  <label>Tên lái xe</label><input id="b_lx"><label>SĐT</label><input id="b_sdt" inputmode="tel">
+  <label>Nội dung hư hỏng *</label><textarea id="b_nd" rows="3"></textarea>
+  <label>Link ảnh hư hỏng (nếu có)</label><input id="b_anh" placeholder="Link ảnh / ghi chú ảnh gửi Zalo">
+  <label>Giờ dự kiến về xưởng</label><input id="b_gio" placeholder="VD: 09/12 14:30">
+  <button class="btn" onclick="submitBao()">Gửi báo sự cố</button>`);
+}
+async function submitBao(){
+  const bs=document.getElementById('b_bs').value.trim(), nd=document.getElementById('b_nd').value.trim();
+  if(!bs||!nd){ toast('Thiếu biển số / nội dung hư hỏng'); return; }
+  const p={MaPhieu:'PSC'+String(Date.now()).slice(-6),NgayBao:new Date().toLocaleString('vi-VN'),BienSo:bs,
+   LaiXe:document.getElementById('b_lx').value,SDT:document.getElementById('b_sdt').value,NoiDungHuHong:nd,
+   AnhURL:document.getElementById('b_anh').value,GioDuKienVe:document.getElementById('b_gio').value,
+   TrangThai:'CHO_TIEP_NHAN',ToSuaChua:'',ThoPhuTrach:'',TinhTrangThucTe:'',TongChiPhiVatTu:0,KetQuaSua:''};
+  await api('baoSuCo',p); DB.phieu.push(p); save(); closeModal(); toast('Đã gửi báo sự cố ✔'); renderAll();
+}
+function timeline(p){
+  const idx=STAGES.findIndex(s=>s[0]===p.TrangThai);
+  return `<div class="tl">${STAGES.map((s,i)=>`<div class="${i<idx?'done':(i===idx?'now':'')}"><span class="dot">${i<idx?'✓':(i+1)}</span><b>${s[1]}</b></div>`).join('')}</div>`;
+}
+let pView='list';
+function setPView(v){ pView=v; renderPhieu(); }
+function renderBoard(list){
+  const box=document.getElementById('boardBox');
+  box.innerHTML=STAGES.map(([k,v])=>{ const items=list.filter(p=>p.TrangThai===k);
+    return `<div class="bcol"><h4>${v}<span class="chip">${items.length}</span></h4>${items.map(phieuCard).join('')||'<div class="muted">Trống</div>'}</div>`; }).join('');
+}
+function openPhieu(id){
+  const p=DB.phieu.find(x=>x.MaPhieu===id); if(!p) return;
+  const vt=DB.vatTu.filter(v=>v.MaPhieu===id);
+  let act='';
+  if(p.TrangThai==='CHO_TIEP_NHAN') act=`<label>Chọn tổ sửa chữa</label><select id="a_to">${DB.to.map(t=>`<option value="${t.MaTo}">${t.TenTo} (${t.MaTo})</option>`).join('')}</select><button class="btn" onclick="actTiepNhan('${id}')">2. Tiếp nhận & phát lệnh</button>`;
+  else if(p.TrangThai==='DA_PHAT_LENH') act=`<label>Thợ phụ trách</label><input id="a_tho"><label>Tình trạng thực tế sau kiểm tra</label><textarea id="a_tt" rows="2"></textarea><button class="btn" onclick="actPhanCong('${id}')">3. Phân công thợ</button>`;
+  else if(p.TrangThai==='DA_PHAN_CONG'||p.TrangThai==='DA_XUAT_KHO') act=`
+   <div class="sec">4. Đề xuất vật tư</div><label>Phụ tùng</label><select id="a_pt">${DB.phuTung.map(x=>`<option value="${x.MaPT}">${x.TenPT} — tồn ${x.TonKho}</option>`).join('')}</select>
+   <label>Số lượng</label><input id="a_sl" type="number" value="1" min="1"><label>Lý do thay</label><input id="a_ly">
+   <button class="btn navy" onclick="actDeXuat('${id}')">Thêm & gửi đề xuất duyệt</button>
+   <div class="sec">7. Báo hoàn thành</div><label>Kết quả sửa chữa</label><textarea id="a_kq" rows="2"></textarea>
+   <button class="btn" onclick="actHoanThanh('${id}')">Báo hoàn thành → chờ nghiệm thu</button>`;
+  else if(p.TrangThai==='CHO_DUYET_VT') act=`<div class="sec">5. Ban duyệt số lượng xuất</div>
+   ${vt.map(v=>`<label>${v.TenPT} — đề xuất ${v.SoLuongDeXuat} (${v.LyDo||''})</label><input type="number" id="duyet_${v.MaVT}" value="${v.SoLuongDeXuat}" min="0">`).join('')}
+   <button class="btn" onclick="actDuyet('${id}')">Duyệt vật tư</button>`;
+  else if(p.TrangThai==='DA_DUYET_VT') act=`<div class="sec">6. Thủ kho xuất — nhập số thực xuất</div>
+   ${vt.map(v=>`<label>${v.TenPT} — đã duyệt ${v.SoLuongDuyet}</label><input type="number" id="xuat_${v.MaVT}" value="${v.SoLuongDuyet}" min="0">`).join('')}
+   <button class="btn" onclick="actXuat('${id}')">Xác nhận xuất kho (tự trừ tồn)</button>`;
+  else if(p.TrangThai==='CHO_NGHIEM_THU') act=`<button class="btn" onclick="actNghiemThu('${id}')">8. Nghiệm thu — đóng phiếu & lưu lịch sử xe</button>`;
+  openModal(`<div class="row"><h3>🚚 ${p.BienSo}</h3><span class="${chipClass(p.TrangThai)}">${ST[p.TrangThai]}</span></div>
+   <div class="infogrid">
+    <div><span>Mã phiếu</span><b>${p.MaPhieu}</b></div><div><span>Ngày báo</span><b>${p.NgayBao}</b></div>
+    <div><span>Lái xe</span><b>${p.LaiXe||'-'} ${p.SDT?'· '+p.SDT:''}</b></div><div><span>Dự kiến về xưởng</span><b>${p.GioDuKienVe||'-'}</b></div>
+    <div><span>Tổ phụ trách</span><b>${p.ToSuaChua?(DB.to.find(t=>t.MaTo===p.ToSuaChua)||{}).TenTo||p.ToSuaChua:'Chưa giao'}</b></div><div><span>Thợ phụ trách</span><b>${p.ThoPhuTrach||'Chưa phân công'}</b></div>
+   </div>
+   <div style="margin:8px 0"><b>Hư hỏng:</b> ${p.NoiDungHuHong}</div>
+   ${p.TinhTrangThucTe?`<div><b>Tình trạng thực tế:</b> ${p.TinhTrangThucTe}</div>`:''}
+   ${p.KetQuaSua?`<div><b>Kết quả:</b> ${p.KetQuaSua}</div>`:''}
+   ${timeline(p)}
+   <div class="sec">Vật tư của phiếu</div>
+   ${vt.length?`<table><tr><th>Phụ tùng</th><th>ĐX</th><th>Duyệt</th><th>Xuất</th><th>Tiền</th></tr>${vt.map(v=>`<tr><td>${v.TenPT}<br><span class="muted">${v.LyDo||''}</span></td><td>${v.SoLuongDeXuat}</td><td>${v.SoLuongDuyet||'-'}</td><td>${v.SoLuongThucXuat||'-'}</td><td>${fmt((Number(v.SoLuongThucXuat)||0)*(Number(v.DonGia)||0))}</td></tr>`).join('')}</table>`:'<div class="muted">Chưa đề xuất vật tư nào.</div>'}
+   <div style="margin-top:6px"><b>Tổng chi phí vật tư: ${fmt(p.TongChiPhiVatTu)}</b></div>
+   <div class="sec">Thao tác bước tiếp theo</div>${act||'<div class="muted">Phiếu đã đóng.</div>'}`);
+}
+function findP(id){ return DB.phieu.find(x=>x.MaPhieu===id); }
+async function actTiepNhan(id){ const p=findP(id); p.ToSuaChua=document.getElementById('a_to').value; p.TrangThai='DA_PHAT_LENH'; await api('tiepNhan',{MaPhieu:id,ToSuaChua:p.ToSuaChua,Nguoi:role}); save(); closeModal(); toast('Đã phát lệnh ✔'); renderAll(); }
+async function actPhanCong(id){ const p=findP(id); p.ThoPhuTrach=document.getElementById('a_tho').value; p.TinhTrangThucTe=document.getElementById('a_tt').value; p.TrangThai='DA_PHAN_CONG'; await api('phanCong',{MaPhieu:id,ThoPhuTrach:p.ThoPhuTrach,TinhTrangThucTe:p.TinhTrangThucTe,Nguoi:role}); save(); closeModal(); toast('Đã phân công ✔'); renderAll(); }
+async function actDeXuat(id){ const p=findP(id); const ma=document.getElementById('a_pt').value; const pt=DB.phuTung.find(x=>x.MaPT===ma);
+  const v={MaVT:id+'-VT'+Date.now(),MaPhieu:id,MaPT:ma,TenPT:pt.TenPT,DonVi:pt.DonVi,SoLuongDeXuat:Number(document.getElementById('a_sl').value)||1,LyDo:document.getElementById('a_ly').value,SoLuongDuyet:'',SoLuongThucXuat:'',DonGia:pt.DonGia,TrangThaiVT:'CHO_DUYET'};
+  DB.vatTu.push(v); p.TrangThai='CHO_DUYET_VT'; await api('deXuatVatTu',{MaPhieu:id,items:[v],Nguoi:role}); save(); closeModal(); toast('Đã gửi đề xuất, chờ Ban duyệt ✔'); renderAll(); }
+async function actDuyet(id){ const p=findP(id); const items=[];
+  DB.vatTu.filter(v=>v.MaPhieu===id&&v.TrangThaiVT==='CHO_DUYET').forEach(v=>{ v.SoLuongDuyet=Number(document.getElementById('duyet_'+v.MaVT).value)||0; v.TrangThaiVT='DA_DUYET'; items.push({MaVT:v.MaVT,SoLuongDuyet:v.SoLuongDuyet}); });
+  p.TrangThai='DA_DUYET_VT'; await api('duyetVatTu',{MaPhieu:id,items,Nguoi:role}); save(); closeModal(); toast('Đã duyệt vật tư ✔'); renderAll(); }
+async function actXuat(id){ const p=findP(id); const items=[]; let them=0;
+  DB.vatTu.filter(v=>v.MaPhieu===id&&v.TrangThaiVT==='DA_DUYET').forEach(v=>{ const sl=Number(document.getElementById('xuat_'+v.MaVT).value)||0; v.SoLuongThucXuat=sl; v.TrangThaiVT='DA_XUAT';
+    const pt=DB.phuTung.find(x=>x.MaPT===v.MaPT); if(pt) pt.TonKho=Number(pt.TonKho)-sl; them+=sl*(Number(v.DonGia)||0); items.push({MaVT:v.MaVT,SoLuongThucXuat:sl}); });
+  p.TongChiPhiVatTu=(Number(p.TongChiPhiVatTu)||0)+them; p.TrangThai='DA_XUAT_KHO'; await api('xuatKho',{MaPhieu:id,items,Nguoi:role}); save(); closeModal(); toast('Đã xuất kho, tồn đã trừ ✔'); renderAll(); }
+async function actHoanThanh(id){ const p=findP(id); p.KetQuaSua=document.getElementById('a_kq').value; p.TrangThai='CHO_NGHIEM_THU'; await api('hoanThanh',{MaPhieu:id,KetQuaSua:p.KetQuaSua,Nguoi:role}); save(); closeModal(); toast('Đã báo hoàn thành ✔'); renderAll(); }
+async function actNghiemThu(id){ const p=findP(id); p.TrangThai='DA_NGHIEM_THU'; await api('nghiemThu',{MaPhieu:id,Nguoi:role}); save(); closeModal(); toast('Đã nghiệm thu, phiếu đã đóng ✔'); renderAll(); }
+function openNhapKho(){ openModal(`<h3>📦 Nhập kho / thêm phụ tùng</h3>
+  <label>Phụ tùng có sẵn — nhập thêm</label><select id="n_pt">${DB.phuTung.map(x=>`<option value="${x.MaPT}">${x.TenPT} (tồn ${x.TonKho})</option>`).join('')}</select>
+  <label>Số lượng nhập</label><input id="n_sl" type="number" value="0" min="0">
+  <button class="btn navy" onclick="submitNhap()">Nhập kho</button>
+  <div class="sec">Hoặc thêm phụ tùng mới</div>
+  <label>Tên phụ tùng</label><input id="n_ten"><label>Đơn vị</label><input id="n_dv" value="Cái">
+  <label>Tồn đầu</label><input id="n_ton" type="number" value="0"><label>Đơn giá</label><input id="n_gia" type="number" value="0">
+  <label>Vị trí</label><input id="n_vt"><button class="btn" onclick="submitThemPT()">Thêm phụ tùng mới</button>`); }
+async function submitNhap(){ const ma=document.getElementById('n_pt').value, sl=Number(document.getElementById('n_sl').value)||0; if(sl<=0){toast('Nhập số lượng > 0');return;}
+  const pt=DB.phuTung.find(x=>x.MaPT===ma); pt.TonKho=Number(pt.TonKho)+sl; await api('nhapKho',{MaPT:ma,SoLuong:sl,Nguoi:role}); save(); closeModal(); toast('Đã nhập kho ✔'); renderAll(); }
+async function submitThemPT(){ const ten=document.getElementById('n_ten').value.trim(); if(!ten){toast('Thiếu tên phụ tùng');return;}
+  const pt={MaPT:'PT'+String(Date.now()).slice(-5),TenPT:ten,DonVi:document.getElementById('n_dv').value,TonKho:Number(document.getElementById('n_ton').value)||0,TonMin:2,DonGia:Number(document.getElementById('n_gia').value)||0,ViTri:document.getElementById('n_vt').value};
+  DB.phuTung.push(pt); await api('themPhuTung',{pt}); save(); closeModal(); toast('Đã thêm phụ tùng ✔'); renderAll(); }
+function openThemXe(){ openModal(`<h3>🚚 Thêm xe</h3><label>Biển số *</label><input id="x_bs"><label>Loại xe</label><input id="x_loai"><label>Hãng xe</label><input id="x_hang"><label>Lái xe chính</label><input id="x_lx">
+  <button class="btn" onclick="submitXe()">Lưu xe</button>`); }
+async function submitXe(){ const bs=document.getElementById('x_bs').value.trim(); if(!bs){toast('Thiếu biển số');return;}
+  const x={BienSo:bs,LoaiXe:document.getElementById('x_loai').value,HangXe:document.getElementById('x_hang').value,NamSX:'',LaiXeChinh:document.getElementById('x_lx').value};
+  DB.xe.push(x); await api('themXe',{xe:x}); save(); closeModal(); toast('Đã thêm xe ✔'); renderAll(); }
+load();
+</script></body></html>
