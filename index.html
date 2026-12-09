@@ -14,18 +14,27 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink
 header{background:#fff;padding:12px 18px;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;margin-left:0}
 header h1{font-size:16px;font-weight:700}
 header .who{font-size:12.5px;color:var(--mut)}
+header .brandC{position:absolute;left:50%;transform:translateX(-50%);font-weight:800;color:var(--accD);letter-spacing:.4px;font-size:15px;display:none}
+header .hdate{font-size:12.5px;color:var(--mut)}
+@media(min-width:960px){header .brandC{display:block}header .who{display:none}}
+header{position:sticky}
 main{max-width:1240px;margin:0 auto;padding:18px 16px 96px}
 .ptitle{font-size:19px;font-weight:700;margin-bottom:2px}.psub{color:var(--mut);font-size:13px;margin-bottom:14px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:20;overflow-x:auto}
-nav button{flex:1;background:none;border:0;padding:12px 4px;font:600 12px Inter;color:var(--mut);cursor:pointer;white-space:nowrap}
-nav button.on{color:var(--accD);box-shadow:inset 0 2px 0 var(--acc)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0D1B2E;display:flex;z-index:20}
+nav button{flex:1;background:none;border:0;padding:8px 2px 9px;font:600 10.5px Inter;color:#8FA3B8;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button .ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px}
+nav button.on{color:#fff}
+nav button.on .ic{background:var(--acc);color:#fff}
+nav .brand,nav .rail-user{display:none}
 @media(min-width:960px){
- nav{top:0;bottom:0;width:208px;flex-direction:column;background:var(--side);padding:18px 10px;gap:2px;border:0;overflow:visible}
- nav .brand{color:#fff;font-weight:800;font-size:14.5px;padding:6px 12px 16px;line-height:1.4}
- nav .brand small{display:block;color:#93A3B5;font-weight:600;font-size:11px;letter-spacing:.6px}
- nav button{text-align:left;padding:12px 13px;font-size:13.5px;border-radius:7px;color:#B9C6D2}
- nav button.on{background:rgba(255,255,255,.09);color:#fff;box-shadow:inset 3px 0 0 var(--acc)}
- header{margin-left:208px}main{margin-left:208px}
+ nav{top:0;bottom:0;width:80px;flex-direction:column;background:#0D1B2E;padding:12px 0;gap:4px;border:0;overflow:visible;align-items:stretch}
+ nav .brand{display:block;color:#fff;font-weight:800;font-size:10.5px;text-align:center;line-height:1.35;padding:4px 6px 12px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px}
+ nav .brand .bic{width:34px;height:34px;margin:0 auto 5px;background:var(--acc);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff}
+ nav button{flex:0 0 auto;padding:7px 2px;font-size:10.5px}
+ nav .rail-user{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:auto;padding:12px 4px 4px;border-top:1px solid rgba(255,255,255,.08);color:#C7D2DE;font-size:10px;text-align:center}
+ nav .ava{width:36px;height:36px;border-radius:50%;background:#0E7C86;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+ nav .logout{color:#E0655F;cursor:pointer;display:inline-flex;padding:4px}
+ header{margin-left:80px}main{margin-left:80px}
 }
 @media(max-width:959px){nav .brand{display:none}}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}@media(min-width:800px){.cards{grid-template-columns:repeat(3,1fr)}}
@@ -83,7 +92,12 @@ body.ro .only-write{display:none!important}
  <p style="margin-top:12px">Tài khoản mẫu: admin / thuy / hoai / khach — mật khẩu: 123</p>
 </div></div>
 
-<header><h1 id="topTitle">Tổng quan</h1><div class="who"><span id="whoTxt"></span> · <a href="#" onclick="logout();return false" style="color:var(--accD);font-weight:700;text-decoration:none">Đăng xuất</a></div></header>
+<header>
+ <div style="display:flex;align-items:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2A37" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><h1 id="topTitle">Tổng quan</h1></div>
+ <div class="brandC" id="brandC">QUẢN LÝ SỬA XE</div>
+ <div class="hdate" id="hDate"></div>
+ <div class="who"><span id="whoTxt"></span> · <a href="#" onclick="logout();return false" style="color:var(--accD);font-weight:700;text-decoration:none">Đăng xuất</a></div>
+</header>
 <main>
 <section id="view-home">
  <div class="dates"><span class="muted">Kỳ xem:</span><input type="date" id="dFrom" onchange="setRange(this.value,document.getElementById('dTo').value)"><span>—</span><input type="date" id="dTo" onchange="setRange(document.getElementById('dFrom').value,this.value)">
@@ -130,13 +144,14 @@ body.ro .only-write{display:none!important}
 </section>
 </main>
 <nav>
- <div class="brand">QUẢN LÝ SỬA XE<small>THU CHI · CÔNG NỢ · LÃI LỖ</small></div>
- <button data-v="home" class="on" onclick="go('home')">Tổng quan</button>
- <button data-v="thu" onclick="go('thu')">Thu</button>
- <button data-v="chi" onclick="go('chi')">Chi</button>
- <button data-v="no" onclick="go('no')">Công nợ</button>
- <button data-v="ccd" onclick="go('ccd')">Chi cố định</button>
- <button data-v="set" id="navSet" onclick="go('set')">Cài đặt</button>
+ <div class="brand"><span class="bic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>Quản Lý<br>Sửa Xe</div>
+ <button data-v="home" class="on" onclick="go('home')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>Tổng quan</button>
+ <button data-v="thu" onclick="go('thu')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg></span>Thu</button>
+ <button data-v="chi" onclick="go('chi')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M6 9l6-6 6 6"/><path d="M4 20h16"/></svg></span>Chi</button>
+ <button data-v="no" onclick="go('no')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16.5 15h.01"/></svg></span>Công nợ</button>
+ <button data-v="ccd" onclick="go('ccd')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>Chi cố định</button>
+ <button data-v="set" id="navSet" onclick="go('set')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg></span>Cài đặt</button>
+ <div class="rail-user"><span class="ava" id="railAva">A</span><span id="railName">Quản trị viên</span><span class="logout" onclick="logout()" title="Đăng xuất"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h-6v16h6"/><path d="M10 12h11"/><path d="M18 8l4 4-4 4"/></svg></span></div>
 </nav>
 <div class="modal" id="modal"><div class="sheet" id="sheetBox"></div></div>
 <div class="toast" id="toast"></div>
@@ -198,7 +213,10 @@ function logout(){ user=null; localStorage.removeItem('sx_user'); document.getEl
 function applyUser(){
   if(!user){ document.getElementById('login').style.display='flex'; return; }
   document.getElementById('login').style.display='none';
-  document.getElementById('whoTxt').textContent=user.TenNV+' · '+(user.Quyen==='Admin'?'Quản trị viên':user.Quyen==='NhanVien'?'Nhân viên':'Khách (chỉ xem)');
+  const roleTxt=user.Quyen==='Admin'?'Quản trị viên':user.Quyen==='NhanVien'?'Nhân viên':'Khách (chỉ xem)';
+  document.getElementById('whoTxt').textContent=user.TenNV+' · '+roleTxt;
+  document.getElementById('railName').textContent=roleTxt;
+  document.getElementById('railAva').textContent=(user.TenNV||'A').trim().charAt(0).toUpperCase();
   document.body.classList.toggle('ro', user.Quyen==='Khach');
   document.getElementById('navSet').style.display=(user.Quyen==='Admin')?'':'none';
 }
@@ -465,5 +483,8 @@ async function loadAPI(){ if(!API_URL) return;
 /* Khoi tao ky xem = thang nay */
 (function(){ const now=new Date(); range={from:dstr(new Date(now.getFullYear(),now.getMonth(),1)),to:dstr(new Date(now.getFullYear(),now.getMonth()+1,0))};
   document.getElementById('rangeChips').innerHTML=[['homnay','Hôm nay'],['homqua','Hôm qua'],['7','7 ngày'],['15','15 ngày'],['60','60 ngày'],['90','90 ngày'],['thangnay','Tháng này'],['thangtruoc','Tháng trước'],['tatca','Tất cả']].map(([k,v])=>`<button data-k="${k}" onclick="quickRange('${k}')">${v}</button>`).join('');
-  syncDateInputs(); markChips('thangnay'); applyUser(); renderAll(); loadAPI(); })();
+  syncDateInputs(); markChips('thangnay');
+  const hd=new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('hDate').textContent=hd.charAt(0).toUpperCase()+hd.slice(1);
+  applyUser(); renderAll(); loadAPI(); })();
 </script></body></html>
