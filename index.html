@@ -101,7 +101,8 @@ label{font-size:12.5px;font-weight:600;color:#33415C}
 .muted{color:var(--mut);font-size:12.5px;line-height:1.55}
 .hide{display:none!important}
 .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.cards2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cards2{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
+.cards2 .panel{overflow:hidden;min-width:0}
 .tl{position:relative;margin:6px 0 0 6px;padding-left:18px;border-left:2px solid var(--soft)}
 .tl .ev{position:relative;padding:0 0 12px}
 .tl .ev::before{content:'';position:absolute;left:-24px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 2px var(--soft)}
@@ -114,6 +115,26 @@ label{font-size:12.5px;font-weight:600;color:#33415C}
 .drow input,.drow select{margin:0;padding:8px}
 .xbtn{background:#F1F3F5;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:700;color:var(--red)}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;font-size:13.5px;font-weight:600;display:none;z-index:300;box-shadow:0 4px 18px rgba(0,0,0,.3);max-width:92vw}
+/* AI bot tiep nhan su co */
+#aiFab{position:fixed;right:18px;bottom:18px;z-index:120;background:linear-gradient(135deg,#1E9E57,#0B6B3A);color:#fff;border:0;border-radius:30px;padding:12px 18px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(11,107,58,.4);display:flex;gap:8px;align-items:center}
+#aiFab:hover{filter:brightness(1.07)}
+#aiPanel{position:fixed;right:18px;bottom:80px;z-index:121;width:min(384px,94vw);height:min(560px,74vh);background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(16,41,63,.35);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+#aiPanel.open{display:flex}
+.aiHead{background:linear-gradient(90deg,var(--navy2),var(--navy));color:#fff;padding:11px 14px;display:flex;align-items:center;gap:10px}
+.aiHead .ava{width:34px;height:34px;border-radius:50%;background:#1E9E57;color:#fff;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex:0 0 34px}
+.aiHead b{display:block;font-size:13.5px;line-height:1.25}
+.aiHead span{font-size:11.5px;color:#BCD2E8}
+.aiHead .x{margin-left:auto;background:none;border:0;color:#fff;font-size:19px;cursor:pointer;padding:2px 6px}
+#aiMsgs{flex:1;overflow-y:auto;padding:12px;background:#F4F6FA;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:86%;padding:9px 12px;border-radius:13px;font-size:13.5px;line-height:1.55;white-space:pre-line;word-break:break-word}
+.msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+#aiChips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#fff;border-top:1px solid var(--line)}
+.chip{border:1.5px solid #BFD8C8;background:#EFF9F2;color:#0B6B3A;border-radius:20px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.chip:hover{background:#DFF5E9}
+.aiIn{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff}
+.aiIn input{flex:1;margin:0}
+.aiIn button{background:var(--green);color:#fff;border:0;border-radius:9px;padding:0 16px;font-weight:700;cursor:pointer;font-family:inherit}
 .hbar{display:grid;grid-template-columns:150px 1fr 60px;gap:8px;align-items:center;font-size:13px;margin-bottom:8px}
 .hbar .tr{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}
 .hbar .fl{height:100%;background:var(--blue)}
@@ -263,6 +284,14 @@ label{font-size:12.5px;font-weight:600;color:#33415C}
  <p class="muted" style="margin-top:10px">Phân quyền theo quy trình: Lái xe chỉ báo sự cố · Tổ trưởng phân công, đề xuất vật tư, báo hoàn thành · Thủ kho xuất/nhập kho · Ban quản lý phát lệnh, duyệt vật tư, nghiệm thu. Khi nối Google Sheet thật, dữ liệu sẽ lưu về Sheet của đơn vị và mọi thao tác đều ghi lịch sử.</p>
 </section>
 </main>
+</div>
+
+<button id="aiFab" onclick="toggleAI()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.5 0-3-.4-4.2-1.1L3 20l1.3-5.1A8.3 8.3 0 0 1 3 11.5 8.4 8.4 0 0 1 11.5 3h1A8.4 8.4 0 0 1 21 11.5z"/></svg>AI Tiếp nhận sự cố</button>
+<div id="aiPanel">
+ <div class="aiHead"><span class="ava">AI</span><div><b>Trợ lý AI — Tiếp nhận sự cố</b><span>Chat để lập phiếu, tra cứu xe, xem số liệu xưởng</span></div><button class="x" onclick="toggleAI(false)">×</button></div>
+ <div id="aiMsgs"></div>
+ <div id="aiChips"></div>
+ <div class="aiIn"><input id="aiInput" placeholder="Nhắn cho trợ lý AI..." onkeydown="if(event.key==='Enter')aiSubmit()"><button onclick="aiSubmit()">Gửi</button></div>
 </div>
 
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
@@ -493,7 +522,7 @@ function renderXe(){ const q=(document.getElementById('qXe').value||'').toLowerC
      return `<tr onclick="openXe('${x.BienSo}')"><td><b style="color:#2E6FB7">${esc(x.BienSo)}</b></td><td>${esc(x.LoaiXe)}</td><td>${esc(x.HangXe)}</td><td>${x.NamSX}</td><td>${x.Km.toLocaleString('vi-VN')}</td><td>${fmtDateVN(x.NgayBDKe)}</td><td><span class="tag ${dangSua?'amber':'green'}">${dangSua?'Đang sửa':'Đang khai thác'}</span></td></tr>`; }).join('')}</tbody></table></div>`; }
 function renderTo(){ document.getElementById('listTo').innerHTML=DB.to.map(t=>{ const open=DB.phieu.filter(p=>p.To===t.MaTo&&p.TrangThai!=='DA_NGHIEM_THU').length;
    const done=DB.phieu.filter(p=>p.To===t.MaTo&&p.TrangThai==='DA_NGHIEM_THU').length;
-   return `<div class="panel"><div style="font-size:15.5px;font-weight:700">${esc(t.TenTo)}</div><div class="muted" style="margin:4px 0 8px">Tổ trưởng: <b style="color:var(--ink)">${esc(t.ToTruong)}</b></div><div class="muted">Thợ: ${t.ThanhVien.map(esc).join(' · ')}</div><div style="margin-top:10px;display:flex;gap:8px"><span class="tag amber">${open} phiếu đang giữ</span><span class="tag green">${done} phiếu đã xong</span></div></div>`; }).join(''); }
+   return `<div class="panel"><div style="font-size:15.5px;font-weight:700">${esc(t.TenTo)}</div><div class="muted" style="margin:4px 0 8px">Tổ trưởng: <b style="color:var(--ink)">${esc(t.ToTruong)}</b></div><div class="muted">Thợ: ${t.ThanhVien.map(esc).join(' · ')}</div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><span class="tag amber">${open} phiếu đang giữ</span><span class="tag green">${done} phiếu đã xong</span></div></div>`; }).join(''); }
 function renderBC(){ const sc=DB.phieu;
   const cp=sc.reduce((s,p)=>s+(p.TongChiPhi||0),0), tonVal=DB.pt.reduce((s,p)=>s+p.TonKho*p.DonGia,0);
   document.getElementById('bcKpis').innerHTML=
@@ -669,6 +698,57 @@ async function loadAPI(){ if(!API_URL) return;
     if((j.xe||[]).length) DB.xe=j.xe.map(x=>({BienSo:x.BienSo,LoaiXe:x.LoaiXe||'',HangXe:x.HangXe||'',NamSX:Number(x.NamSX)||0,Km:0,NgayBDKe:dOff(30)}));
     if((j.phuTung||[]).length) DB.pt=j.phuTung.map(p=>({MaPT:p.MaPT,TenPT:p.TenPT,DonVi:p.DonVi,TonKho:Number(p.TonKho)||0,DonGia:Number(p.DonGia)||0}));
     save(); renderAll(); toast('Đã đồng bộ dữ liệu từ Google Sheet'); }catch(e){ } }
+
+/* ---------- AI BOT TIEP NHAN SU CO (rule-based, tra loi tu du lieu that trong app) ---------- */
+let aiOpened=false, aiState={step:'idle',data:{}};
+function toggleAI(force){ const p=document.getElementById('aiPanel'); const open=(typeof force==='boolean')?force:!p.classList.contains('open');
+  p.classList.toggle('open',open);
+  if(open&&!aiOpened){ aiOpened=true;
+    aiBotSay('Xin chào! Em là trợ lý AI của xưởng Bảo Yến Bus.\nEm hỗ trợ:\n• Báo sự cố mới — chỉ cần chat, em tự lập phiếu\n• Tra cứu tình trạng sửa chữa theo biển số\n• Xem nhanh số liệu xưởng hôm nay');
+    aiChips(['Báo sự cố mới','Tra cứu xe 29B-208.36','Hôm nay có bao nhiêu sự cố?']); } }
+function aiSay(txt,who){ const m=document.getElementById('aiMsgs'); const div=document.createElement('div'); div.className='msg '+(who||'bot'); div.textContent=txt; m.appendChild(div); m.scrollTop=m.scrollHeight; }
+function aiBotSay(t){ aiSay(t,'bot'); }
+function aiChips(list){ document.getElementById('aiChips').innerHTML=list.map(x=>`<button class="chip" onclick="aiSend(this.textContent)">${x}</button>`).join(''); }
+function aiSend(t){ const inp=document.getElementById('aiInput'); inp.value=t; aiSubmit(); }
+function aiSubmit(){ const inp=document.getElementById('aiInput'); const t=inp.value.trim(); if(!t) return; inp.value=''; aiSay(t,'me'); aiHandle(t); }
+function findPlate(t){ const m=String(t||'').toUpperCase().replace(/\s+/g,'').match(/\d{2}[A-ZĐ]-\d{3}\.\d{2}|\d{2}[A-ZĐ]-\d{4,5}/); return m?m[0]:''; }
+function findPhone(t){ const m=String(t||'').match(/0\d{9}/); return m?m[0]:''; }
+function aiHandle(t){ const low=t.toLowerCase().trim(); const d=aiState.data;
+  if(aiState.step==='bs'){ const bs=findPlate(t); if(!bs){ aiBotSay('Em chưa nhận ra biển số. Anh/chị nhập dạng 29B-123.45 giúp em nhé.'); return; }
+    d.BienSo=bs; aiState.step='nd'; aiChips([]); aiBotSay('Đã ghi biển số '+bs+'. Xe bị hư hỏng gì ạ? (mô tả ngắn gọn, ví dụ: phanh kêu, điều hòa không mát...)'); return; }
+  if(aiState.step==='nd'){ d.NoiDung=t; aiState.step='gio'; aiBotSay('Đã ghi nhận. Xe dự kiến về xưởng lúc nào ạ?'); aiChips(['30 phút nữa','1 giờ nữa','Chiều nay','Ngày mai']); return; }
+  if(aiState.step==='gio'){ d.GioDuKien=t; aiState.step='sdt'; aiChips(['Bỏ qua']); aiBotSay('Cho em xin tên lái xe và số điện thoại để Ban liên hệ khi cần ạ.'); return; }
+  if(aiState.step==='sdt'){ if(low!=='bỏ qua'){ d.SDT=findPhone(t); d.LaiXe=t.replace(/0\d{9}/,'').replace(/[,.\-:]/g,' ').trim(); }
+    aiState.step='confirm'; aiChips(['✔ Tạo phiếu sự cố','Nhập lại từ đầu']);
+    aiBotSay('Em tóm tắt phiếu sự cố:\n• Biển số: '+d.BienSo+'\n• Hư hỏng: '+d.NoiDung+'\n• Dự kiến về xưởng: '+(d.GioDuKien||'—')+'\n• Lái xe: '+(d.LaiXe||'—')+(d.SDT?' · '+d.SDT:'')+'\nAnh/chị xác nhận tạo phiếu nhé?'); return; }
+  if(aiState.step==='confirm'){ if(low.includes('tạo')||low.includes('xác nhận')||low==='ok'){ aiTaoPhieu(); }
+    else if(low.includes('nhập lại')){ aiState={step:'bs',data:{}}; aiChips([]); aiBotSay('Được ạ, mình làm lại từ đầu. Biển số xe bị sự cố là gì ạ?'); }
+    else aiBotSay('Anh/chị bấm "✔ Tạo phiếu sự cố" để em lập phiếu, hoặc "Nhập lại từ đầu" để làm lại ạ.'); return; }
+  const bs=findPlate(t);
+  if(low.includes('báo sự cố')||low.includes('sự cố mới')||low.includes('báo hỏng')||low.includes('xe hỏng')||low.includes('báo hư')){
+    if(bs){ d.BienSo=bs; aiState.step='nd'; aiChips([]); aiBotSay('Đã ghi biển số '+bs+'. Xe bị hư hỏng gì ạ?'); }
+    else { aiState.step='bs'; aiChips([]); aiBotSay('Em bắt đầu lập phiếu sự cố mới. Biển số xe là gì ạ? (dạng 29B-123.45)'); } return; }
+  if(bs&&(low.includes('đến đâu')||low.includes('trạng thái')||low.includes('tra cứu')||low.includes('xong chưa')||low.includes('sửa'))){
+    const list=DB.phieu.filter(p=>p.BienSo===bs).sort((a,b)=>b.NgayBao.localeCompare(a.NgayBao));
+    if(!list.length) aiBotSay('Xe '+bs+' hiện không có phiếu sửa chữa nào trong hệ thống.');
+    else { const p=list[0]; const st=ST[p.TrangThai]; let extra='';
+      if(p.To) extra+='\n• Tổ phụ trách: '+tenTo(p.To)+(p.Tho?' · Thợ: '+p.Tho:'');
+      if(p.TrangThai==='CHO_DUYET_VT'&&p.VatTu.length) extra+='\n• Đang chờ Ban duyệt '+p.VatTu.length+' dòng vật tư';
+      if(p.TongChiPhi) extra+='\n• Chi phí vật tư tới hiện tại: '+fmt(p.TongChiPhi);
+      aiBotSay('Xe '+bs+':\n• Nội dung: '+p.NoiDung+'\n• Trạng thái: '+st.t+' (bước '+st.step+'/8)'+extra); }
+    aiChips(['Báo sự cố mới','Hôm nay có bao nhiêu sự cố?']); return; }
+  if(low.includes('bao nhiêu sự cố')||low.includes('thống kê')||low.includes('tổng quan')||low.includes('hôm nay')){ const m=metrics();
+    aiBotSay('Số liệu xưởng hôm nay:\n• Sự cố mới chờ tiếp nhận: '+m.suCoMoi+'\n• Đang sửa chữa: '+m.dangSua+'\n• Chờ duyệt vật tư: '+m.choDuyetVT+'\n• Việc tồn quá 3 ngày: '+m.viecTon+'\n• Bảo dưỡng hôm nay: đã xong '+m.bdXong+'/'+m.bdTong+' xe');
+    aiChips(['Báo sự cố mới']); return; }
+  aiBotSay('Em chưa hiểu ý anh/chị. Em hỗ trợ 3 việc: báo sự cố mới, tra cứu tình trạng xe theo biển số, và xem số liệu xưởng hôm nay. Anh/chị chọn một mục bên dưới nhé.');
+  aiChips(['Báo sự cố mới','Tra cứu xe 29B-208.36','Hôm nay có bao nhiêu sự cố?']); }
+async function aiTaoPhieu(){ const d=aiState.data;
+  const ma='PSC'+(261200+DB.phieu.length+1)+''+Math.floor(Math.random()*90+10);
+  const p={Ma:ma,Loai:'SU_CO',NgayBao:todayStr(),BienSo:d.BienSo,NoiDung:d.NoiDung,LaiXe:d.LaiXe||(user&&user.Quyen==='LaiXe'?user.TenNV.split('—')[0].trim():''),SDT:d.SDT||'',Anh:'',GioDuKien:d.GioDuKien||'',TrangThai:'CHO_TIEP_NHAN',To:'',Tho:'',TinhTrang:'',VatTu:[],KetQuaSua:'',TongChiPhi:0,NgayHen:'',LichSu:[{tg:todayStr(),txt:'Lái xe báo sự cố qua AI Bot',nguoi:user?user.TenNV:''}]};
+  DB.phieu.unshift(p); await api('baoSuCo',{BienSo:p.BienSo,LaiXe:p.LaiXe,SDT:p.SDT,NoiDungHuHong:p.NoiDung,AnhURL:'',GioDuKienVe:p.GioDuKien});
+  save(); renderAll(); aiState={step:'idle',data:{}};
+  aiBotSay('✔ Đã tạo phiếu '+ma+' cho xe '+p.BienSo+'.\nPhiếu đang ở Bước 1 — Chờ tiếp nhận. Ban quản lý sẽ kiểm tra và phát lệnh cho tổ sửa chữa. Anh/chị xem ở mục "Tiếp nhận sự cố" nhé.');
+  aiChips(['Báo sự cố mới','Tra cứu xe '+p.BienSo]); }
 
 /* ---------- Khoi tao ---------- */
 (function(){ const sel=document.getElementById('fLenh');
