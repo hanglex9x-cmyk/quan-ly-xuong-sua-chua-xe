@@ -81,8 +81,29 @@ td input{margin:0;padding:7px}
 .tabs button.on{background:#1D2733;color:#fff;border-color:#1D2733}
 body.ro .only-write{display:none!important}
 #printBox{display:none}
+#printBox .sheet{font-family:'Times New Roman',Times,serif;color:#000;padding:6px;font-size:13px}
+#printBox .sheet .co{font-size:12px;line-height:1.35}
+#printBox .sheet h2{text-align:center;font-size:17px;margin:10px 0 2px;text-transform:uppercase}
+#printBox .sheet .sub{text-align:center;font-size:12px;margin-bottom:10px}
+#printBox .sheet table{width:100%;border-collapse:collapse;font-size:12px}
+#printBox .sheet th,#printBox .sheet td{border:1px solid #000;padding:4px 6px}
+#printBox .sheet th{text-align:center}
+#printBox .sheet .r{text-align:right}#printBox .sheet .c{text-align:center}
+#printBox .sheet .signs{display:flex;justify-content:space-between;margin-top:22px;text-align:center;font-size:12px;gap:8px}
+#printBox .sheet .signs div{flex:1}#printBox .sheet .signs .sp{height:64px}
+#printBox .sheet .ptotals{text-align:right;margin-top:8px;line-height:1.65}
+#printBox .sheet.a5{font-size:16.5px}
+#printBox .sheet.a5 .co{font-size:15px}
+#printBox .sheet.a5 h2{font-size:23px}
+#printBox .sheet.a5 .sub{font-size:15px}
+#printBox .sheet.a5 table{font-size:16.5px}
+#printBox .sheet.a5 th,#printBox .sheet.a5 td{padding:7px 6px}
+#printBox .sheet.a5 td.r{font-weight:700;font-size:17.5px}
+#printBox .sheet.a5 .ptotals{font-size:19px;line-height:1.75}
+#printBox .sheet.a5 .signs{font-size:14.5px}
+
 @media print{body>*{display:none!important}#printBox{display:block!important;color:#000;font-size:13px}
- #printBox table{font-size:13px}#printBox td,#printBox th{border-bottom:1px solid #ccc}}
+}
 </style></head><body>
 <div id="login"><div class="box">
  <div class="lg">TIỆM SỬA XE</div><h1>QUẢN LÝ SỬA XE</h1><p>Đăng nhập bằng tài khoản được cấp</p>
@@ -135,6 +156,7 @@ body.ro .only-write{display:none!important}
   <label>Tên tiệm</label><input id="cf_ten">
   <label>Địa chỉ</label><input id="cf_dc">
   <label>Số điện thoại</label><input id="cf_sdt">
+  <label>Mã số thuế (in trên phiếu)</label><input id="cf_mst">
   <label>Biên lợi nhuận mục tiêu (%)</label><input id="cf_target" type="number" min="1" max="95">
   <button class="btn" onclick="saveConfig()">Lưu cài đặt</button>
  </div>
@@ -163,7 +185,7 @@ function seed(){ const T=(ma,ngay,nt,kh,details,pays,gh)=>{ const tong=details.r
   return {Ma:ma,Ngay:ngay,NguoiTao:nt,DoiTac:kh,Tong:tong,Da:da,NoiDung:details.map(x=>x[0]).join(', '),GhiChu:gh||'',details:details.map(x=>({noidung:x[0],sotien:x[1]})),pays:pays.map(x=>({tg:x[0],sotien:x[1]}))}; };
  const C=(ma,ngay,nt,nb,details,pays,gh)=>T(ma,ngay,nt,nb,details,pays,gh);
  return {
- config:{ten:'Tiệm Sửa Xe An Phát',diaChi:'',sdt:'',target:45},
+ config:{ten:'Tiệm Sửa Xe An Phát',diaChi:'',sdt:'',mst:'',target:45},
  taikhoan:[
   {MaNV:'U001',TenNV:'Admin',User:'admin',Pass:'123',Quyen:'Admin',TrangThai:'HoatDong'},
   {MaNV:'U002',TenNV:'Thuý',User:'thuy',Pass:'123',Quyen:'NhanVien',TrangThai:'HoatDong'},
@@ -193,6 +215,22 @@ function seed(){ const T=(ma,ngay,nt,kh,details,pays,gh)=>{ const tong=details.r
 let DB; try{ DB=JSON.parse(localStorage.getItem('sx_db_v4')||'null')||seed(); }catch(e){ DB=seed(); }
 function save(){ localStorage.setItem('sx_db_v4',JSON.stringify(DB)); }
 let user=null; try{ user=JSON.parse(localStorage.getItem('sx_user')||'null'); }catch(e){}
+
+function moneyWords(n){ const am=Number(n)<0; n=Math.round(Math.abs(Number(n)||0)); if(n===0) return 'Không đồng';
+ const dv=['','nghìn','triệu','tỷ','nghìn tỷ','triệu tỷ'];
+ const so=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+ function block(x,full){ const tr=Math.floor(x/100), ch=Math.floor(x%100/10), dvv=x%10; let s='';
+  if(full||tr>0){ s+=so[tr]+' trăm'; }
+  if(ch>1){ s+=' '+so[ch]+' mươi'; if(dvv===1) s+=' mốt'; }
+  else if(ch===1){ s+=' mười'; }
+  else if(dvv>0&&(tr>0||full)){ s+=' lẻ'; }
+  if(dvv>0&&!(ch>1&&dvv===1)){ s+=' '+(dvv===5&&ch>0?'lăm':so[dvv]); }
+  return s.trim(); }
+ const blocks=[]; while(n>0){ blocks.push(n%1000); n=Math.floor(n/1000); }
+ const hi=blocks.length-1;
+ const s=blocks.map((b,i)=> b? block(b, i<hi)+' '+dv[i] : '').filter(Boolean).reverse().join(' ').replace(/\s+/g,' ').trim();
+ return (am?'Âm ':'')+s.charAt(0).toUpperCase()+s.slice(1)+' đồng'; }
+function fmtDateVN(iso){ if(!iso) return ''; const p=String(iso).slice(0,10).split('-'); return p.length===3? p[2]+'/'+p[1]+'/'+p[0] : iso; }
 function fmt(n){ return (Number(n)||0).toLocaleString('vi-VN')+'đ'; }
 function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2200); }
 function dstr(d){ const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
@@ -300,15 +338,19 @@ function renderHome(){
   document.getElementById('recentChi').innerHTML=rec(c.chi,'neg');
 }
 function printReport(){ const c=calc();
-  document.getElementById('printBox').innerHTML=`<h2>${esc(DB.config.ten)}</h2><p>BÁO CÁO TỔNG QUAN — Kỳ ${range.from} đến ${range.to}</p>
-  <table><tr><td>Doanh thu</td><td>${fmt(c.doanhThu)}</td></tr><tr><td>Đã thu</td><td>${fmt(c.daThu)}</td></tr>
-  <tr><td>Khách đang nợ</td><td>${fmt(c.noKhach)}</td></tr><tr><td>Giá vốn & Chi khác</td><td>${fmt(c.giaVon)}</td></tr>
-  <tr><td>Chi phí cố định (phân bổ)</td><td>${fmt(c.cpKy)}</td></tr><tr><td><b>Lợi nhuận thực tế</b></td><td><b>${fmt(c.loiNhuan)}</b></td></tr></table>`;
-  window.print(); }
+  document.getElementById('printBox').innerHTML=`<style>@page{size:A4 portrait;margin:1.2cm}</style><div class="sheet">
+  <div class="co"><b>${esc(DB.config.ten)}</b>${DB.config.diaChi?'<br>'+esc(DB.config.diaChi):''}${DB.config.sdt?'<br>Điện thoại: '+esc(DB.config.sdt):''}</div>
+  <h2>Báo cáo tổng quan</h2><div class="sub">Kỳ: ${fmtDateVN(range.from)} đến ${fmtDateVN(range.to)}</div>
+  <table><tr><td>Doanh thu</td><td class="r">${fmt(c.doanhThu)}</td></tr><tr><td>Đã thu</td><td class="r">${fmt(c.daThu)}</td></tr>
+  <tr><td>Khách đang nợ</td><td class="r">${fmt(c.noKhach)}</td></tr><tr><td>Giá vốn & Chi khác</td><td class="r">${fmt(c.giaVon)}</td></tr>
+  <tr><td>Chi phí cố định (phân bổ)</td><td class="r">${fmt(c.cpKy)}</td></tr>
+  <tr><td><b>Lợi nhuận thực tế</b></td><td class="r"><b>${fmt(c.loiNhuan)}</b></td></tr></table>
+  <div style="font-style:italic;margin-top:6px">Bằng chữ (lợi nhuận): ${moneyWords(c.loiNhuan)}</div></div>`;
+  setTimeout(()=>window.print(),60); }
 
 /* ---------- Thu / Chi ---------- */
-const TC={ thu:{list:()=>'thu', label:'Thu', partner:'Khách hàng', paid:'Đã thu', debt:'Còn nợ', total:'Tổng thu', add:'Thêm phiếu thu', color:'', prefix:'T', paidStatus:'Đã thu', unStatus:'Chưa thu'},
-           chi:{list:()=>'chi', label:'Chi', partner:'Người bán', paid:'Đã trả', debt:'Còn nợ', total:'Tổng chi phí', add:'Thêm phiếu chi', color:'red', prefix:'C', paidStatus:'Đã trả', unStatus:'Chưa trả'} };
+const TC={ thu:{label:'Thu', partner:'Khách hàng', paid:'Đã thu', total:'Tổng thu', add:'Thêm phiếu thu', color:'', prefix:'T', paidStatus:'Đã thu', unStatus:'Chưa thu'},
+           chi:{label:'Chi', partner:'Người bán', paid:'Đã trả', total:'Tổng chi phí', add:'Thêm phiếu chi', color:'red', prefix:'C', paidStatus:'Đã trả', unStatus:'Chưa trả'} };
 let qThu='', qChi='';
 function statusOf(type,p){ return p.Da>=p.Tong? TC[type].paidStatus : TC[type].unStatus; }
 function renderTC(type){
@@ -320,14 +362,14 @@ function renderTC(type){
   <div class="cards">
    <div class="stat"><span>${cfg.total}</span><b>${fmt(tong)}</b></div>
    <div class="stat"><span>${cfg.paid}</span><b class="${type==='thu'?'pos':'neg'}">${fmt(da)}</b></div>
-   <div class="stat"><span>${cfg.debt}</span><b class="neg">${fmt(tong-da)}</b></div>
+   <div class="stat"><span>Còn nợ</span><b class="neg">${fmt(tong-da)}</b></div>
   </div>
   <div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap">
    <input placeholder="Tìm khách, nội dung, mã phiếu..." value="${esc(type==='thu'?qThu:qChi)}" oninput="${type==='thu'?'qThu':'qChi'}=this.value;renderTC('${type}')" style="flex:1;min-width:200px;margin:0">
    <button class="btn ghost" onclick="exportCSV('${type}')">Xuất Excel</button>
    <button class="btn ${cfg.color} only-write" onclick="openPhieu('${type}')">+ ${cfg.add}</button>
   </div>
-  <div class="tblwrap"><table><thead><tr><th>Ngày lập phiếu</th><th>Người tạo</th><th>${cfg.partner}</th><th>Tổng tiền</th><th>${cfg.paid}</th><th>${cfg.debt}</th><th>Trạng thái</th><th>Nội dung</th><th>Ghi chú</th><th>Mã</th></tr></thead>
+  <div class="tblwrap"><table><thead><tr><th>Ngày lập phiếu</th><th>Người tạo</th><th>${cfg.partner}</th><th>Tổng tiền</th><th>${cfg.paid}</th><th>Còn nợ</th><th>Trạng thái</th><th>Nội dung</th><th>Ghi chú</th><th>Mã</th></tr></thead>
   <tbody>${list.slice().sort((a,b)=>b.Ngay.localeCompare(a.Ngay)).map(p=>`<tr onclick="openPhieu('${type}','${p.Ma}')"><td>${p.Ngay}</td><td>${esc(p.NguoiTao)}</td><td><b>${esc(p.DoiTac)}</b></td><td>${fmt(p.Tong)}</td><td>${fmt(p.Da)}</td><td>${fmt(p.Tong-p.Da)}</td><td><span class="chip ${p.Da>=p.Tong?'':'no'}">${statusOf(type,p)}</span></td><td>${esc(p.NoiDung)}</td><td>${esc(p.GhiChu)}</td><td>${p.Ma}</td></tr>`).join('')||'<tr><td colspan="10" class="muted">Chưa có phiếu nào trong kỳ.</td></tr>'}</tbody></table></div>`;
 }
 function detailRowsHTML(details){ return details.map((d,i)=>`<div class="drow"><input placeholder="Nội dung dịch vụ / chi phí" value="${esc(d.noidung)}" oninput="cur.details[${i}].noidung=this.value;calcForm()"><input type="number" value="${d.sotien||''}" placeholder="Số tiền" oninput="cur.details[${i}].sotien=Number(this.value)||0;calcForm()"><button class="xbtn" onclick="cur.details.splice(${i},1);drawForm()">×</button></div>`).join(''); }
@@ -355,7 +397,8 @@ function drawForm(){
   <label style="margin-top:10px;display:block">Ghi chú</label><textarea id="f_gh" rows="2" ${ro?'disabled':''}>${esc(cur.GhiChu)}</textarea>
   <div style="display:flex;gap:8px;margin-top:6px">
    <button class="btn ghost" style="flex:1" onclick="closeModal()">Hủy</button>
-   <button class="btn ghost" style="flex:1" onclick="printReceipt()">In phiếu</button>
+   <button class="btn ghost" style="flex:1" onclick="printReceipt('A4')">In A4</button>
+   <button class="btn ghost" style="flex:1" onclick="printReceipt('A5')">In A5 (chữ to)</button>
    ${ro?'':`<button class="btn ${TC[curType].color}" style="flex:1" onclick="savePhieu()">Lưu phiếu</button>`}
   </div>
   ${!isNew&&!ro?`<button class="btn ghost" style="margin-top:8px;color:var(--red)" onclick="delPhieu()">Xóa phiếu này</button>`:''}`;
@@ -380,20 +423,28 @@ async function savePhieu(){
 }
 async function delPhieu(){ if(!confirm('Xóa phiếu '+cur.Ma+'?')) return;
   DB[curType]=DB[curType].filter(x=>x.Ma!==cur.Ma); await api('xoaPhieu',{Loai:curType,Ma:cur.Ma}); save(); closeModal(); toast('Đã xóa phiếu'); renderAll(); }
-function printReceipt(){ calcForm();
-  document.getElementById('printBox').innerHTML=`<div style="text-align:center"><h2>${esc(DB.config.ten)}</h2><p>${esc(DB.config.diaChi)} ${DB.config.sdt?'· '+esc(DB.config.sdt):''}</p>
-  <h3>${curType==='thu'?'PHIẾU THU':'PHIẾU CHI'}</h3><p>Mã: ${cur.Ma} · Ngày: ${cur.Ngay}</p></div>
-  <p>${TC[curType].partner}: <b>${esc(cur.DoiTac)}</b></p>
-  <table><tr><th>Nội dung</th><th>Số tiền</th></tr>${cur.details.map(d=>`<tr><td>${esc(d.noidung)}</td><td>${fmt(d.sotien)}</td></tr>`).join('')}
-  <tr><td><b>Tổng cộng</b></td><td><b>${fmt(cur.Tong)}</b></td></tr>
-  <tr><td>${TC[curType].paid}</td><td>${fmt(cur.Da)}</td></tr><tr><td>${TC[curType].debt}</td><td>${fmt(cur.Tong-cur.Da)}</td></tr></table>
-  <p>Ghi chú: ${esc(cur.GhiChu)}</p>
-  <div style="display:flex;justify-content:space-between;margin-top:26px"><span>Người nộp / nhận tiền</span><span>Người lập phiếu<br><br>${esc(cur.NguoiTao)}</span></div>`;
-  window.print(); }
+function printReceipt(paper){
+  paper=paper||localStorage.getItem('sx_paper')||'A4'; localStorage.setItem('sx_paper',paper);
+  calcForm(); const cfg=DB.config; const isThu=curType==='thu';
+  const paysAsc=cur.pays.slice().sort((a,b)=>a.tg.localeCompare(b.tg)); let cum=0;
+  const payRows=paysAsc.map(pay=>{ cum+=pay.sotien; return `<tr><td class="c">${esc(pay.tg)}</td><td class="r">${fmt(pay.sotien)}</td><td class="r">${fmt(Math.max(0,cur.Tong-cum))}</td></tr>`; }).join('');
+  const head=`<div class="co"><b>${esc(cfg.ten)}</b>${cfg.diaChi?'<br>'+esc(cfg.diaChi):''}${cfg.sdt?'<br>Điện thoại: '+esc(cfg.sdt):''}${cfg.mst?' · MST: '+esc(cfg.mst):''}</div>
+  <h2>${isThu?'Phiếu thu':'Phiếu chi'}</h2><div class="sub">Số: ${cur.Ma} &nbsp;·&nbsp; Ngày: ${fmtDateVN(cur.Ngay)}</div>`;
+  document.getElementById('printBox').innerHTML=`<style>@page{size:${paper} portrait;margin:${paper==='A5'?'0.6cm':'1.2cm'}}</style><div class="sheet${paper==='A5'?' a5':''}">${head}
+  <div style="margin-bottom:8px">${TC[curType].partner}: <b>${esc(cur.DoiTac)}</b> · Người tạo: ${esc(cur.NguoiTao)}${cur.GhiChu?'<br>Ghi chú: '+esc(cur.GhiChu):''}</div>
+  <table><thead><tr><th style="width:36px">STT</th><th>${isThu?'Nội dung dịch vụ':'Chi tiết chi phí'}</th><th style="width:130px">Số tiền</th></tr></thead>
+  <tbody>${cur.details.filter(d=>d.noidung||d.sotien).map((d,i)=>`<tr><td class="c">${i+1}</td><td>${esc(d.noidung)}</td><td class="r">${fmt(d.sotien)}</td></tr>`).join('')}</tbody></table>
+  <div class="ptotals">Tổng cộng: <b>${fmt(cur.Tong)}</b><br>${TC[curType].paid}: <b>${fmt(cur.Da)}</b><br>Còn nợ: <b>${fmt(Math.max(0,cur.Tong-cur.Da))}</b></div>
+  <div style="font-style:italic;margin-top:6px">Bằng chữ (tổng tiền): ${moneyWords(cur.Tong)}</div>
+  ${cur.pays.length?`<div style="margin-top:10px"><b>Lịch sử thanh toán</b> (${cur.pays.length} lần)</div><table style="margin-top:4px"><thead><tr><th>Thời gian</th><th style="width:130px">Số tiền</th><th style="width:130px">Còn lại</th></tr></thead><tbody>${payRows}</tbody></table>`:''}
+  <div class="signs"><div><b>${isThu?'Người nộp tiền':'Người nhận tiền'}</b><div class="sp"></div>(Ký, họ tên)</div><div><b>Người lập phiếu</b><div class="sp"></div>(Ký, họ tên)<br>${esc(cur.NguoiTao)}</div></div>
+  </div>`;
+  setTimeout(()=>window.print(),60);
+}
 function exportCSV(type){ const cfg=TC[type];
   const rows=[[type==='thu'?'Mã thu':'Mã chi','Ngày','Người tạo',cfg.partner,'Nội dung chi tiết','Số tiền','Đã thanh toán','Còn nợ','Ghi chú']];
   DB[type].filter(p=>inRange(p.Ngay)).forEach(p=>{ (p.details.length?p.details:[{noidung:p.NoiDung,sotien:p.Tong}]).forEach((d,ix)=>rows.push([p.Ma,p.Ngay,p.NguoiTao,p.DoiTac,d.noidung,d.sotien,ix===0?p.Da:'',ix===0?(p.Tong-p.Da):'',p.GhiChu])); });
-  const csv='﻿'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=(type==='thu'?'chi-tiet-thu.csv':'chi-tiet-chi.csv'); a.click(); }
 
 /* ---------- Cong no ---------- */
@@ -451,12 +502,12 @@ async function delCCD(){ if(!confirm('Xóa khoản chi cố định này?')) ret
 /* ---------- Cai dat ---------- */
 function renderSet(){
   document.getElementById('cf_ten').value=DB.config.ten; document.getElementById('cf_dc').value=DB.config.diaChi||'';
-  document.getElementById('cf_sdt').value=DB.config.sdt||''; document.getElementById('cf_target').value=DB.config.target;
+  document.getElementById('cf_sdt').value=DB.config.sdt||''; document.getElementById('cf_mst').value=DB.config.mst||''; document.getElementById('cf_target').value=DB.config.target;
   document.getElementById('accList').innerHTML=`<div class="tblwrap"><table><thead><tr><th>Tên nhân viên</th><th>Tên đăng nhập</th><th>Quyền hạn</th><th>Trạng thái</th><th>Mã NV</th><th>Hành động</th></tr></thead>
   <tbody>${DB.taikhoan.map(a=>`<tr><td><b>${esc(a.TenNV)}</b></td><td>${esc(a.User)}</td><td>${a.Quyen==='Admin'?'Quản trị viên':a.Quyen==='NhanVien'?'Nhân viên':'Khách (Chỉ xem)'}</td><td>${a.TrangThai==='HoatDong'?'Hoạt động':'Đã khóa'}</td><td>${a.MaNV}</td><td><button class="btn ghost sm" onclick="openAcc('${a.MaNV}')">Sửa</button></td></tr>`).join('')}</tbody></table></div>`;
 }
 async function saveConfig(){ DB.config.ten=document.getElementById('cf_ten').value; DB.config.diaChi=document.getElementById('cf_dc').value;
-  DB.config.sdt=document.getElementById('cf_sdt').value; DB.config.target=Number(document.getElementById('cf_target').value)||45;
+  DB.config.sdt=document.getElementById('cf_sdt').value; DB.config.mst=document.getElementById('cf_mst').value; DB.config.target=Number(document.getElementById('cf_target').value)||45;
   await api('luuCauHinh',{config:DB.config}); save(); toast('Đã lưu cài đặt'); renderAll(); }
 let curAcc=null;
 function openAcc(ma){ curAcc= ma? JSON.parse(JSON.stringify(DB.taikhoan.find(a=>a.MaNV===ma))) : {MaNV:'U'+Date.now(),TenNV:'',User:'',Pass:'123',Quyen:'NhanVien',TrangThai:'HoatDong'};
