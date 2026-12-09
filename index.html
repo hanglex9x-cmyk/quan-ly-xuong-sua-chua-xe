@@ -2,11 +2,11 @@
 <html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Quản Lý Tiệm Sửa Xe</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--acc:#1E9E62;--accD:#157347;--red:#D64541;--ink:#1F2A37;--mut:#6B7684;--line:#DFE3E8;--soft:#EEF1F4;--bg:#F4F5F7;--side:#1D2733}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;-webkit-tap-highlight-color:transparent}
+body{font-family:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;-webkit-tap-highlight-color:transparent}
 #login{position:fixed;inset:0;background:#14202E;display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}
 #login .box{background:#fff;border-radius:12px;padding:28px 24px;width:100%;max-width:360px}
 #login h1{font-size:19px;text-align:center;color:var(--ink)}#login .lg{text-align:center;font-weight:800;letter-spacing:1px;color:var(--accD);font-size:13px;margin-bottom:6px}
@@ -21,7 +21,7 @@ header{position:sticky}
 main{max-width:1240px;margin:0 auto;padding:18px 16px 96px}
 .ptitle{font-size:19px;font-weight:700;margin-bottom:2px}.psub{color:var(--mut);font-size:13px;margin-bottom:14px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#0D1B2E;display:flex;z-index:20}
-nav button{flex:1;background:none;border:0;padding:8px 2px 9px;font:600 10.5px Inter;color:#8FA3B8;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button{flex:1;background:none;border:0;padding:8px 2px 9px;font:600 10.5px 'Be Vietnam Pro';color:#8FA3B8;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav button .ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px}
 nav button.on{color:#fff}
 nav button.on .ic{background:var(--acc);color:#fff}
@@ -42,16 +42,16 @@ nav .brand,nav .rail-user{display:none}
 .stat b{font-size:21px;display:block;margin-top:2px}.stat span{font-size:12.5px;color:var(--mut);font-weight:600}
 .stat .sub{font-size:12px;color:var(--mut);margin-top:3px}.stat .sub b{display:inline;font-size:12px}
 .pos{color:var(--accD)}.neg{color:var(--red)}
-.btn{background:var(--acc);color:#fff;border:1px solid var(--acc);border-radius:7px;padding:10px 15px;font:600 13px Inter;cursor:pointer}
+.btn{background:var(--acc);color:#fff;border:1px solid var(--acc);border-radius:7px;padding:10px 15px;font:600 13px 'Be Vietnam Pro';cursor:pointer}
 .btn.red{background:var(--red);border-color:var(--red)}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.sm{padding:7px 12px;font-size:12.5px;width:auto}
 .btn.block{width:100%}
-input,select,textarea{width:100%;border:1px solid #CBD2D9;border-radius:7px;padding:10px 11px;font:400 14px Inter;margin:5px 0 11px;background:#fff;color:var(--ink)}
+input,select,textarea{width:100%;border:1px solid #CBD2D9;border-radius:7px;padding:10px 11px;font:400 14px 'Be Vietnam Pro';margin:5px 0 11px;background:#fff;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:2px solid rgba(30,158,98,.3);border-color:var(--acc)}
 label{font-size:12px;font-weight:700;color:#3D4F63}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chips button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 12px;font:600 12px Inter;cursor:pointer;color:#3D4F63}
+.chips button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 12px;font:600 12px 'Be Vietnam Pro';cursor:pointer;color:#3D4F63}
 .chips button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .dates{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.dates input{width:auto;margin:0;padding:8px 10px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:9px 8px;border-bottom:1px solid var(--soft);text-align:left;vertical-align:top}
@@ -77,7 +77,7 @@ td input{margin:0;padding:7px}
 .hide{display:none}.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#1D2733;color:#fff;padding:11px 18px;border-radius:7px;font-size:13px;font-weight:600;display:none;z-index:300}
 .drow{display:grid;grid-template-columns:1fr 130px 34px;gap:7px;margin-bottom:7px}.drow input{margin:0}
 .xbtn{background:#F1F3F5;border:1px solid var(--line);border-radius:7px;cursor:pointer;font-weight:700;color:var(--red)}
-.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 14px;font:600 13px Inter;cursor:pointer}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 14px;font:600 13px 'Be Vietnam Pro';cursor:pointer}
 .tabs button.on{background:#1D2733;color:#fff;border-color:#1D2733}
 body.ro .only-write{display:none!important}
 #printBox{display:none}
@@ -102,11 +102,119 @@ body.ro .only-write{display:none!important}
 #printBox .sheet.a5 .ptotals{font-size:19px;line-height:1.75}
 #printBox .sheet.a5 .signs{font-size:14.5px}
 
+/* ===== RESKIN TVPE (2026-12-09) ===== */
+:root{--acc:#1E9E57;--accD:#0B6B3A;--red:#E5484D;--ink:#16233A;--mut:#5B6B7B;--line:#E4E9F0;--soft:#E9EEF3;--bg:#F4F6FA}
+body{font-family:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+#login{background:linear-gradient(160deg,#DFF5E9,#F4F6FA 55%,#EAF1FD)}
+#login .box{border-radius:18px;padding:28px 26px;max-width:380px;box-shadow:0 18px 50px rgba(11,107,58,.18);border:1px solid var(--line)}
+#login .lg-logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#27AE60,#0B6B3A);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+#login .lg{text-align:center;color:var(--accD)}
+header{background:rgba(255,255,255,.94);padding:10px 16px;gap:10px;border-bottom:1px solid var(--line);flex-wrap:nowrap}
+.hamb{display:none;background:none;border:0;font-size:22px;cursor:pointer;color:var(--ink);padding:2px 4px}
+.chao{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;background:#FFF9E3;white-space:nowrap;min-width:0;transition:background .5s}
+.chao b{color:var(--acc)}
+.chao .msg{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nchip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:#fff;font-size:13px;white-space:nowrap}
+.nchip .tuan{color:#2456C4;font-weight:700}
+.gio{display:flex;gap:4px}.gio span{background:#EAF1FD;color:#1D3F8F;font-weight:700;border-radius:7px;padding:3px 8px;font-variant-numeric:tabular-nums}
+main{max-width:none;margin:0;padding:20px 22px 40px}
+.ptitle{font-size:20px;font-weight:700;color:var(--ink)}
+.psub{color:var(--mut);font-size:13px}
+.homehead{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.homehead .btn{margin-left:auto}
+.alert-strip{background:#FDECEC;border-radius:10px;padding:11px 14px;font-size:13.5px;color:#8C1D22;margin-bottom:16px}
+.alert-strip.ok{background:#DFF5E9;color:#0B5C38}
+nav{background:#fff;color:var(--ink)}
+nav button{font-family:'Be Vietnam Pro',sans-serif}
+nav .mlabel{display:none}
+#scrim{display:none;position:fixed;inset:0;background:rgba(22,35,58,.5);z-index:55}
+.cards{gap:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(22,35,58,.04)}
+.stat b{font-size:24px;font-weight:800;margin-top:7px}
+.stat span{font-size:13px;color:var(--mut);font-weight:500}
+#view-home .cards .stat:nth-child(1){background:linear-gradient(135deg,#0A6E3C,#0D7A43);border:none;color:#fff;box-shadow:none}
+#view-home .cards .stat:nth-child(1) span,#view-home .cards .stat:nth-child(1) .sub{color:#CDEEDB}
+#view-home .cards .stat:nth-child(1) b{color:#fff}
+#view-home .cards .stat:nth-child(2){box-shadow:inset 4px 0 0 var(--red)}
+#view-home .cards .stat:nth-child(3){box-shadow:inset 4px 0 0 #F97316}
+#view-home .cards .stat:nth-child(4){box-shadow:inset 4px 0 0 #0FA06E}
+#view-home .cards .stat:nth-child(5){box-shadow:inset 4px 0 0 #2456C4}
+#view-home .cards .stat:nth-child(6){box-shadow:inset 4px 0 0 var(--acc)}
+.btn{background:var(--acc);border-color:var(--acc);border-radius:10px;font-weight:600}
+.btn:hover{background:#178A4B}
+.btn.ghost{background:#fff;color:#33415C;border:1px solid var(--line)}
+.btn.ghost:hover{background:#F2F6F3}
+input,select,textarea{border:1.5px solid #D5DDE7;border-radius:9px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(30,158,87,.15)}
+.chips button{border-radius:9px;border:1.5px solid var(--line);font-weight:600;color:#33415C}
+.chips button.on{background:var(--acc);border-color:var(--acc)}
+.tabs button{border-radius:9px;border:1.5px solid var(--line);font-weight:600;color:#33415C}
+.tabs button.on{background:var(--acc);border-color:var(--acc)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(22,35,58,.04)}
+.tblwrap{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(22,35,58,.04)}
+th{background:#F2F6F3;color:#33415C;text-transform:none;letter-spacing:0;font-size:12.5px}
+.tblwrap tbody tr:nth-child(even){background:#F7FAF7}
+.tblwrap tbody tr:hover{background:#EFF6F1}
+.chip{border-radius:20px;padding:3px 11px}
+.modal .sheet{border-radius:16px}
+.toast{background:var(--accD);border-radius:10px;bottom:22px}
+@media(min-width:901px){
+ nav{top:0;bottom:0;left:0;width:268px;flex-direction:column;background:#fff;padding:0 0 14px;gap:0;border-right:1px solid var(--line);overflow-y:auto;align-items:stretch}
+ nav .brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:700;font-size:15px;text-align:left;line-height:1.2;padding:16px 18px;border-bottom:1px solid var(--line);margin-bottom:0;min-height:76px}
+ nav .brand .bic{width:42px;height:42px;flex:0 0 42px;margin:0;background:linear-gradient(135deg,#27AE60,#0B6B3A);border-radius:12px}
+ nav .brand .btx b{display:block;font-size:16.5px;color:var(--ink)}
+ nav .brand .btx small{display:block;font-size:11px;color:var(--mut);font-weight:500;margin-top:2px}
+ nav .mlabel{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.8px;color:#94A3B8;padding:18px 22px 7px;text-transform:uppercase}
+ nav button{flex:0 0 auto;display:flex;flex-direction:row;align-items:center;gap:11px;height:41px;margin:2px 10px;padding:0 11px;border-radius:10px;color:var(--ink);font-size:13.5px;font-weight:500;text-align:left}
+ nav button .ic{width:27px;height:27px;flex:0 0 27px;background:#EDF1F4;border-radius:8px;color:#5B6B7B}
+ nav button .ic svg{width:16px;height:16px}
+ nav button:hover{background:#F2F6F3;color:var(--ink)}
+ nav button.on{background:#E8F7EE;color:var(--ink);font-weight:600}
+ nav button.on .ic{background:var(--acc);color:#fff}
+ nav .rail-user{display:block;margin-top:auto;padding:12px 10px 0;border-top:1px solid var(--line);color:var(--ink)}
+ .sideuser{display:flex;align-items:center;gap:10px;background:#F5F8F6;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+ nav .ava{width:36px;height:36px;background:#CDEEDB;color:var(--accD);font-size:13px}
+ .who2{display:flex;flex-direction:column;gap:3px;min-width:0;text-align:left}
+ .who2 b{font-size:13px;color:var(--ink)}
+ .rolepill{background:#E4F5EA;color:var(--accD);border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:700;align-self:flex-start}
+ .logoutrow{display:flex;align-items:center;gap:11px;height:38px;padding:0 11px;border-radius:10px;color:var(--ink);font-size:13px;font-weight:500;cursor:pointer}
+ .logoutrow:hover{background:#F2F6F3}
+ .logoutrow .ic2{width:27px;height:27px;display:flex;align-items:center;justify-content:center;background:#EDF1F4;border-radius:8px;color:#5B6B7B}
+ header{margin-left:268px}main{margin-left:268px}
+}
+@media(max-width:1100px){.chao .msg{display:none}}
+@media(max-width:900px){
+ nav{position:fixed;top:0;bottom:0;left:0;width:268px;flex-direction:column;background:#fff;padding:0 0 14px;gap:0;align-items:stretch;transform:translateX(-105%);transition:transform .25s;z-index:60;box-shadow:0 0 40px rgba(22,35,58,.25);overflow-y:auto}
+ nav.open{transform:none}
+ nav .brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:15px;text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);min-height:76px}
+ nav .brand .bic{width:42px;height:42px;flex:0 0 42px;margin:0;background:linear-gradient(135deg,#27AE60,#0B6B3A);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff}
+ nav .brand .btx b{display:block;font-size:16.5px}
+ nav .brand .btx small{display:block;font-size:11px;color:var(--mut);font-weight:500;margin-top:2px}
+ nav .mlabel{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.8px;color:#94A3B8;padding:18px 22px 7px;text-transform:uppercase}
+ nav button{flex:0 0 auto;display:flex;flex-direction:row;align-items:center;gap:11px;height:41px;margin:2px 10px;padding:0 11px;border-radius:10px;color:var(--ink);font-size:13.5px;font-weight:500;text-align:left}
+ nav button .ic{width:27px;height:27px;flex:0 0 27px;background:#EDF1F4;border-radius:8px;color:#5B6B7B}
+ nav button .ic svg{width:16px;height:16px}
+ nav button.on{background:#E8F7EE;color:var(--ink);font-weight:600}
+ nav button.on .ic{background:var(--acc);color:#fff}
+ nav .rail-user{display:block;margin-top:auto;padding:12px 10px 0;border-top:1px solid var(--line);color:var(--ink)}
+ .sideuser{display:flex;align-items:center;gap:10px;background:#F5F8F6;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+ nav .ava{width:36px;height:36px;background:#CDEEDB;color:var(--accD);font-size:13px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+ .who2{display:flex;flex-direction:column;gap:3px;text-align:left}
+ .who2 b{font-size:13px}
+ .rolepill{background:#E4F5EA;color:var(--accD);border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:700;align-self:flex-start}
+ .logoutrow{display:flex;align-items:center;gap:11px;height:38px;padding:0 11px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer}
+ .logoutrow .ic2{width:27px;height:27px;display:flex;align-items:center;justify-content:center;background:#EDF1F4;border-radius:8px;color:#5B6B7B}
+ .hamb{display:block}
+ header{margin-left:0;flex-wrap:wrap}
+ main{margin-left:0;padding:14px 13px 30px}
+ .nchip{display:none}
+}
+
 @media print{body>*{display:none!important}#printBox{display:block!important;color:#000;font-size:13px}
 }
 </style></head><body>
 <div id="login"><div class="box">
- <div class="lg">TIỆM SỬA XE</div><h1>QUẢN LÝ SỬA XE</h1><p>Đăng nhập bằng tài khoản được cấp</p>
+ <div class="lg-logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div><div class="lg">TIỆM SỬA XE</div><h1>QUẢN LÝ SỬA XE</h1><p>Đăng nhập bằng tài khoản được cấp</p>
  <label>Tên đăng nhập</label><input id="lg_user" autocomplete="username">
  <label>Mật khẩu</label><input id="lg_pass" type="password" autocomplete="current-password">
  <button class="btn block" onclick="doLogin()">Đăng nhập</button>
@@ -114,15 +222,18 @@ body.ro .only-write{display:none!important}
 </div></div>
 
 <header>
- <div style="display:flex;align-items:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2A37" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><h1 id="topTitle">Tổng quan</h1></div>
- <div class="brandC" id="brandC">QUẢN LÝ SỬA XE</div>
- <div class="hdate" id="hDate"></div>
- <div class="who"><span id="whoTxt"></span> · <a href="#" onclick="logout();return false" style="color:var(--accD);font-weight:700;text-decoration:none">Đăng xuất</a></div>
+ <button class="hamb" onclick="toggleMenu()" aria-label="Mở menu">☰</button>
+ <div class="chao" id="khungChao"><span id="chaoIcon">☀️</span><span><span id="chaoLoi">Chào buổi trưa</span>, <b id="chaoTen">bạn</b>!</span><span class="msg" id="chaoMsg">Chúc bạn một ngày làm việc thật hiệu quả!</span></div>
+ <div class="nchip"><svg style="width:17px;height:17px;fill:none;stroke:#5B6B7B;stroke-width:1.8;stroke-linecap:round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="hDate">—</span><span class="tuan" id="hWeek">—</span><span class="gio"><span id="gH">--</span><span id="gM">--</span><span id="gS">--</span></span></div>
+ <span style="flex:1"></span>
+ <button class="btn ghost sm" onclick="location.reload()">↻ Tải lại</button>
+ <span id="topTitle" class="hide"></span><span id="whoTxt" class="hide"></span>
 </header>
 <main>
 <section id="view-home">
- <div class="dates"><span class="muted">Kỳ xem:</span><input type="date" id="dFrom" onchange="setRange(this.value,document.getElementById('dTo').value)"><span>—</span><input type="date" id="dTo" onchange="setRange(document.getElementById('dFrom').value,this.value)">
- <button class="btn ghost sm" onclick="printReport()">In báo cáo</button></div>
+ <div class="homehead"><div><div class="ptitle">Trang chủ điều hành</div><div class="psub">Tổng hợp thu, chi, công nợ và lãi lỗ của tiệm theo kỳ đang xem.</div></div><button class="btn ghost sm" onclick="printReport()">↓ In báo cáo</button></div>
+ <div id="homeAlert"></div>
+ <div class="dates"><span class="muted">Kỳ xem:</span><input type="date" id="dFrom" onchange="setRange(this.value,document.getElementById('dTo').value)"><span>—</span><input type="date" id="dTo" onchange="setRange(document.getElementById('dFrom').value,this.value)"></div>
  <div class="chips" id="rangeChips"></div>
  <div class="cards" id="kpis"></div>
  <div class="panel" style="margin-top:12px" id="hvBox"></div>
@@ -165,16 +276,20 @@ body.ro .only-write{display:none!important}
  <button class="btn" style="margin-top:10px" onclick="openAcc()">Tạo tài khoản mới</button>
 </section>
 </main>
-<nav>
- <div class="brand"><span class="bic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span>Quản Lý<br>Sửa Xe</div>
- <button data-v="home" class="on" onclick="go('home')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>Tổng quan</button>
+<nav id="mainNav">
+ <div class="brand"><span class="bic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span><span class="btx"><b>QUẢN LÝ SỬA XE</b><small>Quản trị thu chi &amp; công nợ</small></span></div>
+ <div class="mlabel">Điều hành</div>
+ <button data-v="home" class="on" onclick="go('home')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>Trang chủ</button>
  <button data-v="thu" onclick="go('thu')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg></span>Thu</button>
  <button data-v="chi" onclick="go('chi')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M6 9l6-6 6 6"/><path d="M4 20h16"/></svg></span>Chi</button>
- <button data-v="no" onclick="go('no')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16.5 15h.01"/></svg></span>Công nợ</button>
+ <button data-v="no" onclick="go('no')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16.5 15h.01"/></svg></span>Công nợ &amp; thanh toán</button>
+ <div class="mlabel">Chi phí</div>
  <button data-v="ccd" onclick="go('ccd')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>Chi cố định</button>
+ <div class="mlabel">Hệ thống</div>
  <button data-v="set" id="navSet" onclick="go('set')"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg></span>Cài đặt</button>
- <div class="rail-user"><span class="ava" id="railAva">A</span><span id="railName">Quản trị viên</span><span class="logout" onclick="logout()" title="Đăng xuất"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h-6v16h6"/><path d="M10 12h11"/><path d="M18 8l4 4-4 4"/></svg></span></div>
+ <div class="rail-user"><div class="sideuser"><span class="ava" id="railAva">A</span><span class="who2"><b id="railUserName">Admin</b><span class="rolepill" id="railName">Quản trị viên</span></span></div><div class="logoutrow" onclick="logout()"><span class="ic2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></span>Đăng xuất</div></div>
 </nav>
+<div id="scrim" onclick="toggleMenu(false)"></div>
 <div class="modal" id="modal"><div class="sheet" id="sheetBox"></div></div>
 <div class="toast" id="toast"></div>
 <div id="printBox"></div>
@@ -255,16 +370,26 @@ function applyUser(){
   document.getElementById('whoTxt').textContent=user.TenNV+' · '+roleTxt;
   document.getElementById('railName').textContent=roleTxt;
   document.getElementById('railAva').textContent=(user.TenNV||'A').trim().charAt(0).toUpperCase();
+  document.getElementById('railUserName').textContent=user.TenNV;
+  tickClock();
   document.body.classList.toggle('ro', user.Quyen==='Khach');
   document.getElementById('navSet').style.display=(user.Quyen==='Admin')?'':'none';
 }
 
 /* ---------- Dieu huong ---------- */
-const TITLES={home:'Tổng quan',thu:'Thu',chi:'Chi',no:'Công nợ',ccd:'Chi cố định',set:'Cài đặt'};
+const TITLES={home:'Trang chủ điều hành',thu:'Thu',chi:'Chi',no:'Công nợ',ccd:'Chi cố định',set:'Cài đặt'};
 function go(v){ document.querySelectorAll('main section').forEach(s=>s.classList.add('hide'));
   document.getElementById('view-'+v).classList.remove('hide');
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  document.getElementById('topTitle').textContent=TITLES[v]; renderAll(); }
+  document.getElementById('topTitle').textContent=TITLES[v]; toggleMenu(false); renderAll(); }
+function toggleMenu(open){ const n=document.getElementById('mainNav'); if(!n) return; const will=(typeof open==='boolean')?open:!n.classList.contains('open'); n.classList.toggle('open',will); const s=document.getElementById('scrim'); if(s) s.style.display=(will&&window.innerWidth<=900)?'block':'none'; }
+function tickClock(){ const d=new Date(); const p=n=>String(n).padStart(2,'0'); const days=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+  const hd=document.getElementById('hDate'); if(hd) hd.textContent=days[d.getDay()]+', '+p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear();
+  const dd=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())); const dayNum=(dd.getUTCDay()+6)%7; dd.setUTCDate(dd.getUTCDate()-dayNum+3); const ft=new Date(Date.UTC(dd.getUTCFullYear(),0,4)); const wk=1+Math.round(((dd-ft)/86400000-3+((ft.getUTCDay()+6)%7))/7); const hw=document.getElementById('hWeek'); if(hw) hw.textContent='Tuần '+wk;
+  const gh=document.getElementById('gH'),gm=document.getElementById('gM'),gs=document.getElementById('gS'); if(gh){ gh.textContent=p(d.getHours()); gm.textContent=p(d.getMinutes()); gs.textContent=p(d.getSeconds()); }
+  const h=d.getHours(); let icon,loi,msg,nen; if(h<5){ icon='🌙'; loi='Chào buổi đêm'; msg='Đêm đã khuya rồi, nghỉ ngơi thôi bạn nhé!'; nen='#EEF0FE'; } else if(h<11){ icon='🌅'; loi='Chào buổi sáng'; msg='Chúc bạn một ngày làm việc thật hiệu quả!'; nen='#FFF6E8'; } else if(h<13){ icon='☀️'; loi='Chào buổi trưa'; msg='Chúc bạn bữa trưa ngon miệng và nghỉ ngơi thật tốt!'; nen='#FFF9E3'; } else if(h<18){ icon='🌤️'; loi='Chào buổi chiều'; msg='Chúc bạn buổi chiều làm việc thật suôn sẻ!'; nen='#EAF7EF'; } else if(h<22){ icon='🌙'; loi='Chào buổi tối'; msg='Chúc bạn buổi tối vui vẻ, thư giãn sau một ngày làm việc nhé!'; nen='#FDEFF3'; } else { icon='🌙'; loi='Chào buổi đêm'; msg='Đêm đã khuya rồi, nghỉ ngơi thôi bạn nhé!'; nen='#EEF0FE'; }
+  const ci=document.getElementById('chaoIcon'),cl=document.getElementById('chaoLoi'),cm=document.getElementById('chaoMsg'),ct=document.getElementById('chaoTen'),kc=document.getElementById('khungChao');
+  if(ci){ ci.textContent=icon; cl.textContent=loi; cm.textContent=msg; ct.textContent=user?user.TenNV:'bạn'; kc.style.background=nen; } }
 
 /* ---------- Ky xem ---------- */
 let range={from:'',to:''};
@@ -314,6 +439,7 @@ function renderHome(){
     <div class="stat"><span title="Chi phí cố định phân bổ theo ngày, phần thuộc kỳ đang xem">Chi phí cố định</span><b>${fmt(c.cpKy)}</b><div class="sub">Đã phân bổ theo ngày trong kỳ</div></div>
     <div class="stat"><span title="Tổng chi phí cố định đã phân bổ lũy kế tới cuối kỳ">Doanh thu đã hóa vốn</span><b>${fmt(c.daHoaVon)}</b><div class="sub">Còn phân bổ: <b>${fmt(c.conPhanBo)}</b></div></div>
     <div class="stat"><span title="Doanh thu - Giá vốn & Chi khác - Chi phí cố định phân bổ">Lợi nhuận thực tế</span><b class="${c.loiNhuan>=0?'pos':'neg'}">${fmt(c.loiNhuan)}</b><div class="sub">Biên lợi nhuận: <b>${c.bien.toFixed(1)}%</b> · Mục tiêu: ${tg}%</div></div>`;
+  document.getElementById('homeAlert').innerHTML=(c.noKhach>0||c.conNoNCC>0)?`<div class="alert-strip">🎯 Còn <b>${fmt(c.noKhach)}</b> khách đang nợ và <b>${fmt(c.conNoNCC)}</b> còn nợ nhà cung cấp — kiểm tra mục Công nợ &amp; thanh toán.</div>`:`<div class="alert-strip ok">✅ Hiện không còn khoản công nợ nào cần xử lý.</div>`;
   document.getElementById('hvBox').innerHTML=`<b>Điểm hòa vốn kỳ này:</b> doanh thu cần đạt <b>${fmt(hv)}</b> để bù chi phí cố định đã phân bổ với biên mục tiêu ${tg}%.
    Hiện đã đạt <b>${fmt(c.doanhThu)}</b> (${hv?Math.min(999,Math.round(c.doanhThu/hv*100)):0}% điểm hòa vốn).`;
   // Bieu do theo nhan vien
@@ -349,8 +475,8 @@ function printReport(){ const c=calc();
   setTimeout(()=>window.print(),60); }
 
 /* ---------- Thu / Chi ---------- */
-const TC={ thu:{label:'Thu', partner:'Khách hàng', paid:'Đã thu', total:'Tổng thu', add:'Thêm phiếu thu', color:'', prefix:'T', paidStatus:'Đã thu', unStatus:'Chưa thu'},
-           chi:{label:'Chi', partner:'Người bán', paid:'Đã trả', total:'Tổng chi phí', add:'Thêm phiếu chi', color:'red', prefix:'C', paidStatus:'Đã trả', unStatus:'Chưa trả'} };
+const TC={ thu:{label:'Thu', partner:'Khách hàng', paid:'Đã thu', total:'Tổng thu', add:'Thêm phiếu thu', color:'', prefix:'T', paidStatus:'Đã thu', unStatus:'Chưa thu', debt:'Còn nợ'},
+           chi:{label:'Chi', partner:'Người bán', paid:'Đã trả', total:'Tổng chi phí', add:'Thêm phiếu chi', color:'red', prefix:'C', paidStatus:'Đã trả', unStatus:'Chưa trả', debt:'Còn nợ'} };
 let qThu='', qChi='';
 function statusOf(type,p){ return p.Da>=p.Tong? TC[type].paidStatus : TC[type].unStatus; }
 function renderTC(type){
@@ -535,7 +661,6 @@ async function loadAPI(){ if(!API_URL) return;
 (function(){ const now=new Date(); range={from:dstr(new Date(now.getFullYear(),now.getMonth(),1)),to:dstr(new Date(now.getFullYear(),now.getMonth()+1,0))};
   document.getElementById('rangeChips').innerHTML=[['homnay','Hôm nay'],['homqua','Hôm qua'],['7','7 ngày'],['15','15 ngày'],['60','60 ngày'],['90','90 ngày'],['thangnay','Tháng này'],['thangtruoc','Tháng trước'],['tatca','Tất cả']].map(([k,v])=>`<button data-k="${k}" onclick="quickRange('${k}')">${v}</button>`).join('');
   syncDateInputs(); markChips('thangnay');
-  const hd=new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  document.getElementById('hDate').textContent=hd.charAt(0).toUpperCase()+hd.slice(1);
+  tickClock(); setInterval(tickClock,1000);
   applyUser(); renderAll(); loadAPI(); })();
 </script></body></html>
